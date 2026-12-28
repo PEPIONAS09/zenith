@@ -3107,7 +3107,7 @@ async function loadBlocks(programSlug, weekNum){
   const week = weekNum ?? currentWeekNumber ?? 1;
   const {data} = await sb.from('blocks').select('*')
     .eq('program_slug', programSlug)
-    .eq('week_number', week).is('archived_at',null)
+    .eq('week_number', week)
     .order('day_of_week').order('order_index');
 
   // Overrides del propio usuario: pueden esconder un bloque o moverlo de día
@@ -3285,7 +3285,7 @@ async function loadComplianceMatrix(programSlug){
   const [pRes,bRes,cRes,sRes] = await Promise.all([
     sb.from('profiles').select('id,full_name,program').eq('role','athlete').eq('program',programSlug).order('full_name'),
     sb.from('blocks').select('id,name,day_of_week,order_index,counts_for_compliance,rating_test_key')
-      .eq('program_slug',programSlug).eq('week_number',week).is('archived_at',null)
+      .eq('program_slug',programSlug).eq('week_number',week)
       .order('day_of_week').order('order_index'),
     sb.from('training_completions').select('athlete_id,block_id'),
     sb.from('scores').select('athlete_id,block_id')
@@ -4089,7 +4089,6 @@ function renderAthList(){
       </div>
       <div class="ath-info"><div class="ath-name">${a.full_name||'Sin nombre'}${newScores[a.id]?` <span class="ath-newdot" title="${newScores[a.id]} score(s) nuevo(s)"></span>`:''}</div><div class="ath-sub">${a.goal||''}</div></div>
       <span class="prog-badge pb-${pm.slug}">${pm.label}</span>
-      ${currentUser?.id === '6005d37d-659f-4a32-9767-f1ad809297e5' ? `<button type="button" onclick="confirmDeleteAthlete('${a.id}',event)" style="background:none;border:0;color:#ff4444;padding:8px;cursor:pointer" aria-label="Eliminar atleta">Eliminar</button>` : ''}
       <span class="ath-arr">›</span>
     </div>`;
   }).join('');
@@ -4323,7 +4322,7 @@ async function saveBlock(){
     const {data: ult} = await sb.from('blocks')
       .select('order_index')
       .eq('program_slug', data.program_slug)
-      .eq('week_number', data.week_number).is('archived_at',null)
+      .eq('week_number', data.week_number)
       .eq('day_of_week', data.day_of_week)
       .order('order_index', {ascending:false})
       .limit(1);
@@ -5268,7 +5267,7 @@ async function loadAthWeekBlocks(a){
   const week = zenithCalendar[prog]?.enabled ? baseWeek + athWeekOffset : Math.max(1, baseWeek + athWeekOffset);
   const {data} = await sb.from('blocks').select('*')
     .eq('program_slug', prog)
-    .eq('week_number', week).is('archived_at',null)
+    .eq('week_number', week)
     .order('day_of_week').order('order_index');
   athWeekBlocks = {};
   if(data) data.forEach(b=>{ if(!athWeekBlocks[b.day_of_week]) athWeekBlocks[b.day_of_week]=[]; athWeekBlocks[b.day_of_week].push(b); });
@@ -5470,35 +5469,32 @@ async function moveAthBlock(blockId, dir, e){
 }
 
 
-async function confirmDeleteAthlete(athId, e){
-  e?.stopPropagation();
-  if(currentUser?.id !== '6005d37d-659f-4a32-9767-f1ad809297e5') return;
-  const athlete = athletes.find(a => a.id === athId);
-  if(!athlete || athlete.role !== 'athlete') return;
-  if(!confirm('¿Eliminar definitivamente a ' + (athlete.full_name || 'este atleta') + '? Se perderán sus datos asociados. Esta acción no se puede deshacer.')) return;
-  if(prompt('Escribe ELIMINAR para confirmar') !== 'ELIMINAR') return;
-  const btn = e?.currentTarget;
-  if(btn) btn.disabled = true;
+async function confirmDeleteAthlete(athId, athName, e){
+  e.stopPropagation();
+  if(!confirm('¿Eliminar a ' + athName + '? Esta acción no se puede deshacer.')) return;
+  
+  // Delete profile first (cascades related data)
+  await sb.from('profiles').delete().eq('id', athId);
+  
+  // Delete from Auth via Edge Function
   try {
-    const {data: sessionData, error: sessionError} = await sb.auth.getSession();
-    if(sessionError || !sessionData.session) throw new Error('Inicia sesión nuevamente.');
-    const response = await fetch(SUPABASE_URL + '/functions/v1/delete-athlete-v2', {
+    await fetch(`${SUPABASE_URL}/functions/v1/delete-athlete-v2`, {
       method: 'POST',
-      headers: {'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+sessionData.session.access_token},
-      body: JSON.stringify({athlete_id:athId})
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}` },
+      body: JSON.stringify({ athlete_id: athId })
     });
-    const result = await response.json();
-    if(!response.ok || result.success !== true) throw new Error(result.error || 'No se pudo eliminar al atleta.');
-    athletes = athletes.filter(a => a.id !== athId);
-    if(dsCurrentAthlete?.id === athId) dsCurrentAthlete = null;
-    renderAthList();
-    if(isDesktop()) renderDsAthleteList();
-    showToast('Atleta eliminado');
   } catch(err) {
-    alert(err.message || 'No se pudo eliminar al atleta.');
-  } finally {
-    if(btn) btn.disabled = false;
+    console.log('Auth delete skipped:', err.message);
   }
+  
+  athletes = athletes.filter(a => a.id !== athId);
+  renderAthList();
+  if(isDesktop()) renderDsAthletes();
+  if(dsCurrentAthlete?.id === athId){
+    dsCurrentAthlete = null;
+    document.getElementById('ds-right-content').innerHTML = '<div style="padding:16px"><div class="ds-right-title">ZENITH</div><div style="font-family:var(--font-m);font-size:10px;color:var(--text3)">Selecciona un atleta para ver sus PRs</div></div>';
+  }
+  showToast('✓ Atleta eliminado');
 }
 
 async function confirmDeleteAthBlock(blockId, blockName, e){
@@ -6228,7 +6224,7 @@ async function loadDsWeek(){
 
   const {data} = await sb.from('blocks').select('*')
     .eq('program_slug', dsCurrentProg)
-    .eq('week_number', weekNum).is('archived_at',null)
+    .eq('week_number', weekNum)
     .order('day_of_week').order('order_index');
 
   // Group by day
@@ -6412,7 +6408,7 @@ function renderDsAthleteList(){
           <div class="ds-ath-prog">${a.program||'compete'}</div>
         </div>
       </div>
-      ${isMainCoach ? `<button onclick="event.stopPropagation();confirmDeleteAthlete('${a.id}',event)" style="background:none;border:none;color:#ff4444;cursor:pointer;padding:4px 6px;font-size:13px;opacity:0.5;flex-shrink:0" title="Eliminar">✕</button>` : ''}
+      ${isMainCoach ? `<button onclick="event.stopPropagation();confirmDeleteAthlete('${a.id}','${a.full_name.replace(/'/g,'')}',event)" style="background:none;border:none;color:#ff4444;cursor:pointer;padding:4px 6px;font-size:13px;opacity:0.5;flex-shrink:0" title="Eliminar">✕</button>` : ''}
     </div>`;
       }).join('')}
     </div>`;
@@ -6441,7 +6437,7 @@ async function selectDsAthlete(athId){
   const weekNum = Math.max(1, baseWeek + dsWeekOffset);
   const {data: blocks} = await sb.from('blocks').select('*')
     .eq('program_slug', prog)
-    .eq('week_number', weekNum).is('archived_at',null)
+    .eq('week_number', weekNum)
     .order('day_of_week').order('order_index');
 
   dsAthleteBlocks = {};
@@ -6673,7 +6669,7 @@ async function renderDsAthletePage(a){
 
   // Load blocks
   const {data: blocks} = await sb.from('blocks').select('*')
-    .eq('program_slug', prog).eq('week_number', weekNum).is('archived_at',null)
+    .eq('program_slug', prog).eq('week_number', weekNum)
     .order('day_of_week').order('order_index');
   dsAthleteBlocks = {};
   if(blocks) blocks.forEach(b => {
@@ -7624,7 +7620,7 @@ async function executeCopyWeek(){
   const {data: srcBlocks, error: srcError} = await sb.from('blocks')
     .select('*')
     .eq('program_slug', prog)
-    .eq('week_number', srcWeek).is('archived_at',null);
+    .eq('week_number', srcWeek);
 
   if(srcError || !srcBlocks?.length){
     msg.textContent = 'No hay bloques en la semana origen';
@@ -8457,23 +8453,25 @@ async function zenOpenNotification(id,type){
  else await openNotifications();
 }
 async function zenOpenReviewedScores(){
- const {data,error}=await sb.from('ch_coach_activity').select('score_id,feedback,created_at').eq('athlete_id',currentUser.id).eq('status','approved').order('created_at',{ascending:false}).limit(30);
+ const {data,error}=await sb.from('ch_coach_activity').select('score_id,coach_id,feedback,created_at').eq('athlete_id',currentUser.id).eq('status','approved').order('created_at',{ascending:false}).limit(30);
  if(error){alert(error.message);return;}
  const ids=[...new Set((data||[]).map(x=>x.score_id).filter(Boolean))];let scores=[];
  if(ids.length){const r=await sb.from('scores').select('id,block_id,value,logged_at').in('id',ids);scores=r.data||[];}
+ let coachNames=new Map();const cids=[...new Set((data||[]).map(x=>x.coach_id).filter(Boolean))];
+ if(cids.length){const cr=await sb.from('profiles').select('id,full_name').in('id',cids);(cr.data||[]).forEach(c=>coachNames.set(c.id,c.full_name));}
  let names=new Map(),reviewBlocks=new Map();const bids=[...new Set(scores.map(x=>x.block_id).filter(Boolean))];if(bids.length){const r=await sb.from('blocks').select('id,name,content,meta,score_format,scaling_rx,scaling_sc,scaling_beg').in('id',bids);(r.data||[]).forEach(x=>{names.set(x.id,x.name);reviewBlocks.set(x.id,x);});}
  document.getElementById('zen-reviewed-workout-detail')?.remove();document.getElementById('zen-reviewed-scores')?.remove();
  const el=document.createElement('div');el.id='zen-reviewed-scores';el.style.cssText='position:fixed;inset:0;background:var(--bg);z-index:10010;overflow:auto;padding:24px;box-sizing:border-box;color:var(--text)';
- el.innerHTML=`<div style="max-width:700px;margin:auto"><button class="zen-coach-action" onclick="document.getElementById('zen-reviewed-scores').remove()">← Volver</button><h2>Mis resultados revisados</h2>${(data||[]).map(f=>{const sc=scores.find(x=>x.id===f.score_id);return `<div class="zen-reviewed-card"><b>${zenCHEscape(names.get(sc?.block_id)||'Workout')}</b><div style="color:var(--accent);margin:6px 0">${zenCHEscape(sc?.value||'Resultado registrado')}</div><div style="color:var(--text2);font-size:12px">${zenCHEscape(zenFormatDate(sc?.logged_at))}</div><div class="zen-reviewed-feedback">${zenCHEscape(f.feedback)}</div><button class="zen-coach-action primary" style="margin-top:14px" onclick="zenReviewedOpenWorkout('${sc?.id||''}')">Ver workout y mi score →</button></div>`}).join('')||'Sin revisiones aprobadas.'}</div>`;document.body.appendChild(el);window.zenReviewedScoresCache=scores;window.zenReviewedBlocksCache=reviewBlocks;window.zenReviewedFeedbackCache=new Map((data||[]).filter(x=>x.score_id).map(x=>[x.score_id,x.feedback]));
+ el.innerHTML=`<div style="max-width:700px;margin:auto"><button class="zen-coach-action" onclick="document.getElementById('zen-reviewed-scores').remove()">← Volver</button><h2>Mis resultados revisados</h2>${(data||[]).map(f=>{const sc=scores.find(x=>x.id===f.score_id);return `<div class="zen-reviewed-card"><b>${zenCHEscape(names.get(sc?.block_id)||'Workout')}</b><div style="color:var(--accent);margin:6px 0">${zenCHEscape(sc?.value||'Resultado registrado')}</div><div style="color:var(--text2);font-size:12px">${zenCHEscape(zenFormatDate(sc?.logged_at))}</div><div style="color:var(--text2);font-size:12px;margin-top:10px">Coach: ${zenCHEscape(coachNames.get(f.coach_id)||'Coach revisor')}</div><div class="zen-reviewed-feedback">${zenCHEscape(f.feedback)}</div><button class="zen-coach-action primary" style="margin-top:14px" onclick="zenReviewedOpenWorkout('${sc?.id||''}')">Ver workout y mi score →</button></div>`}).join('')||'Sin revisiones aprobadas.'}</div>`;document.body.appendChild(el);window.zenReviewedScoresCache=scores;window.zenReviewedBlocksCache=reviewBlocks;window.zenReviewedFeedbackCache=new Map((data||[]).filter(x=>x.score_id).map(x=>[x.score_id,{feedback:x.feedback,coach:coachNames.get(x.coach_id)||'Coach revisor'}]));
 }
 async function zenReviewedOpenWorkout(scoreId){
  const sc=(window.zenReviewedScoresCache||[]).find(x=>x.id===scoreId);if(!sc)return;
  let b=window.zenReviewedBlocksCache?.get(sc.block_id);
  if(!b){const r=await sb.from('blocks').select('id,name,content,meta,score_format,scaling_rx,scaling_sc,scaling_beg').eq('id',sc.block_id).maybeSingle();b=r.data;}
  const old=document.getElementById('zen-reviewed-workout-detail');if(old)old.remove();
- const reviewedFeedback=window.zenReviewedFeedbackCache?.get(scoreId)||'';
+ const reviewInfo=window.zenReviewedFeedbackCache?.get(scoreId);const reviewedFeedback=reviewInfo?.feedback||'';
  const detail=document.createElement('div');detail.id='zen-reviewed-workout-detail';detail.style.cssText='position:fixed;inset:0;z-index:10020;overflow:auto;background:var(--bg);padding:24px;color:var(--text);box-sizing:border-box';
- detail.innerHTML=`<div style="max-width:700px;margin:auto"><button class="zen-coach-action" onclick="document.getElementById('zen-reviewed-workout-detail').remove()">← Mis revisiones</button><div class="zen-reviewed-card"><div style="font-size:11px;color:var(--accent);letter-spacing:2px">WORKOUT REVISADO</div><h2>${zenCHEscape(b?.name||'Workout')}</h2><p style="color:var(--text2)">${zenCHEscape(b?.meta||'')}</p><div style="white-space:pre-wrap;line-height:1.7;margin:18px 0">${zenCHEscape(b?.content||'Programación no disponible')}</div><div style="border-top:1px solid var(--border2);padding-top:16px"><b>Mi resultado</b><div style="font-size:26px;color:var(--accent);margin-top:8px">${zenCHEscape(sc.value||'Sin marca')}</div><small>${zenCHEscape(zenFormatDate(sc.logged_at))} · ${zenCHEscape(b?.score_format||'Formato no registrado')}</small></div>${reviewedFeedback?`<div style="border-top:1px solid var(--border2);padding-top:18px;margin-top:18px"><b>Feedback del coach</b><div class="zen-reviewed-feedback" style="margin-top:12px">${zenCHEscape(reviewedFeedback)}</div></div>`:''}</div></div>`;document.body.appendChild(detail);
+ detail.innerHTML=`<div style="max-width:700px;margin:auto"><button class="zen-coach-action" onclick="document.getElementById('zen-reviewed-workout-detail').remove()">← Mis revisiones</button><div class="zen-reviewed-card"><div style="font-size:11px;color:var(--accent);letter-spacing:2px">WORKOUT REVISADO</div><h2>${zenCHEscape(b?.name||'Workout')}</h2><p style="color:var(--text2)">${zenCHEscape(b?.meta||'')}</p><div style="white-space:pre-wrap;line-height:1.7;margin:18px 0">${zenCHEscape(b?.content||'Programación no disponible')}</div><div style="border-top:1px solid var(--border2);padding-top:16px"><b>Mi resultado</b><div style="font-size:26px;color:var(--accent);margin-top:8px">${zenCHEscape(sc.value||'Sin marca')}</div><small>${zenCHEscape(zenFormatDate(sc.logged_at))} · ${zenCHEscape(b?.score_format||'Formato no registrado')}</small></div>${reviewedFeedback?`<div style="border-top:1px solid var(--border2);padding-top:18px;margin-top:18px"><b>Feedback de ${zenCHEscape(reviewInfo?.coach||'Coach revisor')}</b><div class="zen-reviewed-feedback" style="margin-top:12px">${zenCHEscape(reviewedFeedback)}</div></div>`:''}</div></div>`;document.body.appendChild(detail);
 }
 function zenFormatDate(raw){if(!raw)return 'Fecha no disponible';const d=new Date(raw);return Number.isNaN(d.getTime())?String(raw).replace('T',' ').slice(0,16):d.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});}
 function closeNotifications(){document.getElementById('notif-overlay').style.display='none';}
@@ -9019,7 +9017,7 @@ async function zenCoachProgramming(){
   const d=document.getElementById('zen-coach-tab-content'),slug=zenCoachProgram;
   const week=Math.max(1,(programWeeks[slug]||1)+zenCoachWeekOffset);
   d.innerHTML='<p style="color:var(--text3);line-height:1.5">Los cambios realizados aquí modifican el programa maestro compartido por todos sus atletas. Las personalizaciones individuales se mantienen aparte.</p><div style="display:flex;align-items:center;gap:12px;margin:16px 0;flex-wrap:wrap"><button class="zen-coach-action" onclick="zenCoachChangeWeek(-1)">← Anterior</button><strong style="color:var(--text)">Semana '+week+'</strong><button class="zen-coach-action" onclick="zenCoachChangeWeek(1)">Siguiente →</button><button class="zen-coach-action" onclick="zenCoachChangeWeek(0)">Hoy</button></div><div id="zen-coach-program-blocks" style="color:var(--text3)">Cargando programación…</div>';
-  const {data,error}=await sb.from('blocks').select('*').eq('program_slug',slug).eq('week_number',week).is('archived_at',null).order('day_of_week').order('order_index');
+  const {data,error}=await sb.from('blocks').select('*').eq('program_slug',slug).eq('week_number',week).order('day_of_week').order('order_index');
   if(zenCoachProgram!==slug||zenCoachTab!=='program')return;
   const target=document.getElementById('zen-coach-program-blocks');if(!target)return;
   if(error){target.textContent='No se pudo cargar: '+error.message;return;}
@@ -9033,7 +9031,7 @@ function zenCoachChangeWeek(dir){zenCoachWeekOffset=dir===0?0:zenCoachWeekOffset
 function zenCoachEditBlock(id){
   // Existing editor reads from allBlocks / athWeekBlocks; preload the selected master week.
   const slug=zenCoachProgram,week=Math.max(1,(programWeeks[slug]||1)+zenCoachWeekOffset);
-  sb.from('blocks').select('*').eq('program_slug',slug).eq('week_number',week).is('archived_at',null).then(({data,error})=>{
+  sb.from('blocks').select('*').eq('program_slug',slug).eq('week_number',week).then(({data,error})=>{
     if(error){alert(error.message);return;}
     allBlocks={...allBlocks,zenCoachMaster:data||[]};
     const b=(data||[]).find(x=>x.id===id);if(!b)return;
@@ -9280,7 +9278,15 @@ async function zenCHLoadScores(){
  if(!athlete){sel.innerHTML='<option value="">Selecciona un atleta primero</option>';return;}
  const {data,error}=await sb.from('scores').select('id,block_id,value,logged_at,notes,video_url,category,score_data').eq('athlete_id',athlete).order('logged_at',{ascending:false}).limit(100);
  if(error){sel.innerHTML='<option value="">Error: '+zenCHEscape(error.message)+'</option>';return;}
- const scores=data||[];
+ const cutoff=new Date('2026-11-14T00:00:00-06:00').getTime();
+ const now=Date.now();
+ const eligible=(data||[]).filter(x=>{const t=Date.parse(x.logged_at||'');return Number.isFinite(t)&&t>=cutoff&&t>=now-7*86400000;});
+ const ids=eligible.map(x=>x.id);
+ let claimed=new Set();
+ if(ids.length){const {data:claims, error:claimError}=await sb.rpc('ch_claimed_score_ids',{p_score_ids:ids});
+ if(claimError){sel.innerHTML='<option value="">No se pudo verificar disponibilidad</option>';return;}
+ claimed=new Set((claims||[]).map(c=>c.score_id));}
+ const scores=eligible.filter(x=>!claimed.has(x.id));
  const blockIds=[...new Set(scores.map(x=>x.block_id).filter(Boolean))];
  let names={},blockDetails={};
  if(blockIds.length){const {data:blocks}=await sb.from('blocks').select('*').in('id',blockIds);(blocks||[]).forEach(b=>{names[b.id]=b.title||b.name||b.exercise||b.type||'Workout';blockDetails[b.id]=b;});}
@@ -9348,13 +9354,16 @@ async function zenOpenTech(){const w=document.getElementById('zen-ch-workspace')
 async function zenLoadTech(){
  const staff=!!zenCHStaffRole,form=document.getElementById('tech-athlete-form'),host=document.getElementById('tech-list');form.style.display=staff?'none':'grid';
  const q=sb.from('ch_technique_requests').select('*').order('created_at',{ascending:false}).limit(40);
- const {data,error}=await (staff?q:q.eq('athlete_id',currentUser.id));
+ const cutoff='2026-11-14T06:00:00.000Z';
+ const weekAgo=new Date(Date.now()-7*86400000).toISOString();
+ const {data,error}=await (!staff?q.eq('athlete_id',currentUser.id):zenCHStaffRole==='director'?q:q.eq('status','pending').gte('created_at',cutoff).gte('created_at',weekAgo));
  if(error){host.textContent='No se pudo cargar. Verifica que instalaste el SQL 3.8: '+error.message;return;}
- const ids=[...new Set((data||[]).map(x=>x.athlete_id))],names=new Map();if(staff&&ids.length){const r=await sb.from('profiles').select('id,full_name').in('id',ids);(r.data||[]).forEach(x=>names.set(x.id,x.full_name));}
- host.innerHTML=(data||[]).map(r=>`<div class="zen-tech-card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${zenCHEscape(r.movement)}</b><span style="color:var(--accent);font-size:12px">${r.status==='reviewed'?'Revisado':'Pendiente'}</span></div>${staff?`<p style="color:var(--text2)">Atleta: ${zenCHEscape(names.get(r.athlete_id)||'Atleta')}</p>`:''}<p style="white-space:pre-wrap;color:var(--text2)">${zenCHEscape(r.question||'Sin pregunta adicional')}</p><a href="${zenCHEscape(r.video_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ver video ↗</a>${r.coach_feedback?`<div style="margin-top:12px;padding:12px;border-left:3px solid var(--accent);white-space:pre-wrap">${zenCHEscape(r.coach_feedback)}</div>`:''}${staff&&r.status==='pending'?`<textarea id="tech-reply-${r.id}" rows="3" placeholder="Corrección concreta: observación, causa y ejercicio sugerido" ></textarea><button class="zen-coach-action primary" onclick="zenReplyTech('${r.id}')">Enviar revisión</button>`:''}</div>`).join('')||'<p style="color:var(--text2)">Sin solicitudes todavía.</p>';
+ const ids=[...new Set((data||[]).flatMap(x=>[x.athlete_id,x.reviewer_id]).filter(Boolean))],names=new Map();if(ids.length){const r=await sb.from('profiles').select('id,full_name').in('id',ids);(r.data||[]).forEach(x=>names.set(x.id,x.full_name));}
+ host.innerHTML=(data||[]).map(r=>`<div class="zen-tech-card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${zenCHEscape(r.movement)}</b><span style="color:var(--accent);font-size:12px">${r.status==='reviewed'?(r.approval_status==='approved'?'Aprobado':r.approval_status==='rejected'?'Rechazado':'En aprobación'):'Pendiente'}</span></div>${staff?`<p style="color:var(--text2)">Atleta: ${zenCHEscape(names.get(r.athlete_id)||'Atleta')}</p>`:''}<p style="white-space:pre-wrap;color:var(--text2)">${zenCHEscape(r.question||'Sin pregunta adicional')}</p><a href="${zenCHEscape(r.video_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ver video ↗</a>${r.coach_feedback&&(staff||r.approval_status==='approved')?`<div style="margin-top:12px;padding:12px;border-left:3px solid var(--accent);white-space:pre-wrap"><div style="font-size:11px;color:var(--accent);margin-bottom:6px">Revisado por: ${zenCHEscape(names.get(r.reviewer_id)||'Coach')}</div>${zenCHEscape(r.coach_feedback)}</div>`:''}${zenCHStaffRole==='director'&&r.status==='reviewed'&&r.approval_status==='pending'?`<div style="display:flex;gap:10px;margin-top:12px"><button class="zen-coach-action primary" onclick="zenApproveTech('${r.id}',true)">Aprobar revisión</button><button class="zen-coach-action" onclick="zenApproveTech('${r.id}',false)">Rechazar</button></div>`:''}${staff&&r.status==='pending'?`<textarea id="tech-reply-${r.id}" rows="3" placeholder="Corrección concreta: observación, causa y ejercicio sugerido" ></textarea><button class="zen-coach-action primary" onclick="zenReplyTech('${r.id}')">Enviar revisión</button>`:''}</div>`).join('')||'<p style="color:var(--text2)">Sin solicitudes todavía.</p>';
 }
+async function zenApproveTech(id,approve){if(zenCHStaffRole!=='director')return;const {error}=await sb.rpc('ch_approve_technique',{p_id:id,p_approve:approve});if(error){alert(error.message);return;}await zenLoadTech();}
 async function zenSubmitTech(){const movement=document.getElementById('tech-movement').value.trim(),url=document.getElementById('tech-url').value.trim(),question=document.getElementById('tech-question').value.trim(),msg=document.getElementById('tech-msg');if(!movement||!/^https:\/\//i.test(url)){msg.textContent='Indica movimiento y enlace HTTPS al video.';return;}msg.textContent='Enviando…';const {error}=await sb.from('ch_technique_requests').insert({athlete_id:currentUser.id,program:currentProfile?.program||'hubmind',movement,video_url:url,question});if(error){msg.textContent=error.message;return;}msg.textContent='✓ Solicitud enviada';document.getElementById('tech-movement').value='';document.getElementById('tech-url').value='';document.getElementById('tech-question').value='';await zenLoadTech();}
-async function zenReplyTech(id){if(!zenCHStaffRole)return;const txt=document.getElementById('tech-reply-'+id)?.value.trim();if(!txt||txt.length<15){alert('Escribe una revisión técnica concreta (mínimo 15 caracteres).');return;}const {error}=await sb.from('ch_technique_requests').update({coach_feedback:txt,reviewer_id:currentUser.id,status:'reviewed',updated_at:new Date().toISOString()}).eq('id',id).eq('status','pending');if(error){alert(error.message);return;}await zenLoadTech();}
+async function zenReplyTech(id){if(!zenCHStaffRole)return;const txt=document.getElementById('tech-reply-'+id)?.value.trim();if(!txt||txt.length<15){alert('Escribe una revisión técnica concreta (mínimo 15 caracteres).');return;}const {data,error}=await sb.from('ch_technique_requests').update({coach_feedback:txt,reviewer_id:currentUser.id,status:'reviewed',updated_at:new Date().toISOString()}).eq('id',id).eq('status','pending').select('id');if(error){alert(error.message);return;}if(!data?.length){alert('Esta solicitud ya fue revisada por otro coach. Actualiza la bandeja.');return;}await zenLoadTech();}
 </script>
 </body>
 </html>
