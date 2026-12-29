@@ -2765,14 +2765,27 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--f
         <div class="be-hint" id="zr30-editor-status"></div>
       </div>
       <div class="be-field" style="border-top:1px solid var(--border2);padding-top:12px">
-        <label class="be-label">RATED 3.0 · referencias del test</label>
-        <div class="be-hint">Define 5 resultados reales de peor a mejor rendimiento. La escala es específica para este protocolo; 0 y 100 son anclas, no resultados universales. Sin calibración, el score se guarda pero NO modifica el hexágono.</div>
+        <label class="be-label">RATED 3.1 · calibración por división</label>
+        <div class="be-hint">Define las cinco referencias por división, de peor a mejor. El motor usa la división asignada al atleta; no se elige al registrar el score.</div>
+        <div class="be-hint" style="margin-top:10px;font-weight:700">MEN</div>
         <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:9px">
           <div><div class="be-hint">0</div><input class="be-input" type="text" id="be-cal-0" placeholder="0"></div>
           <div><div class="be-hint">25</div><input class="be-input" type="text" id="be-cal-25" placeholder="25"></div>
           <div><div class="be-hint">50</div><input class="be-input" type="text" id="be-cal-50" placeholder="50"></div>
           <div><div class="be-hint">75</div><input class="be-input" type="text" id="be-cal-75" placeholder="75"></div>
           <div><div class="be-hint">100</div><input class="be-input" type="text" id="be-cal-100" placeholder="100"></div>
+        </div>
+        <div class="be-hint" style="margin-top:10px;font-weight:700">WOMEN</div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:5px">
+          <div><div class="be-hint">0</div><input class="be-input" type="text" id="be-cal-w-0" placeholder="0"></div>
+          <div><div class="be-hint">25</div><input class="be-input" type="text" id="be-cal-w-25" placeholder="25"></div>
+          <div><div class="be-hint">50</div><input class="be-input" type="text" id="be-cal-w-50" placeholder="50"></div>
+          <div><div class="be-hint">75</div><input class="be-input" type="text" id="be-cal-w-75" placeholder="75"></div>
+          <div><div class="be-hint">100</div><input class="be-input" type="text" id="be-cal-w-100" placeholder="100"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="zen-coach-action" onclick="zr31CopyAnchors()">Igualar referencias</button>
+          <button type="button" class="zen-coach-action" onclick="zr31LoadByKey()">Cargar benchmark por clave</button>
         </div>
         <div class="be-hint"><span id="zr30-anchor-hint">Tiempo mm:ss; ingresa las referencias de peor a mejor.</span></div>
         <div id="be-cal-preview" class="be-hint" aria-live="polite" style="margin-top:7px;font-weight:700"></div>
@@ -7969,13 +7982,13 @@ function zr30Time(raw){
 }
 function zr30Clock(n){return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 function zr30Selected(){return ZR30_KINDS[document.getElementById('zr30-kind')?.value]||ZR30_KINDS.time;}
-function clearRatedCalibration(){RATED_CAL_POINTS.forEach(n=>{const el=document.getElementById('be-cal-'+n);if(el)el.value='';});}
+function clearRatedCalibration(){for(const prefix of ['be-cal-','be-cal-w-'])RATED_CAL_POINTS.forEach(n=>{const el=document.getElementById(prefix+n);if(el)el.value='';});}
 function zr30ResetEditor(){
  const fmt=document.getElementById('be-score-format')?.value;
  document.getElementById('zr30-kind').value=fmt==='weight_notes'?'weight':fmt==='reps_notes'?'reps':'time';
  document.getElementById('zr30-round-size').value='';
  document.getElementById('zr30-time-cap').value='';
- document.getElementById('zr30-editor-status').textContent='Contrato nuevo. Define el estándar y las cinco referencias; no se importan calibraciones históricas.';
+ document.getElementById('zr30-editor-status').textContent='Contrato nuevo. Define las referencias MEN y WOMEN; no se importan calibraciones históricas.';
  zr30EditorSync(false);
 }
 function zr30EditorSync(clear){
@@ -7985,18 +7998,19 @@ function zr30EditorSync(clear){
  document.getElementById('zr30-round-wrap').style.display=kind==='amrap'?'block':'none';
  document.getElementById('zr30-cap-wrap').style.display=kind==='time'?'block':'none';
  document.getElementById('zr30-anchor-hint').textContent=kind==='time'?'Tiempo mm:ss, por ejemplo 12:30 → 0; 5:30 → 100.':kind==='amrap'?'Anclas en reps totales, no en rondas.':('Anclas en '+unit+'; ordenadas de menor a mayor.');
- RATED_CAL_POINTS.forEach(x=>{const e=document.getElementById('be-cal-'+x);e.placeholder=kind==='time'?'mm:ss':unit;e.inputMode=kind==='time'?'text':'decimal';});
+ for(const prefix of ['be-cal-','be-cal-w-'])RATED_CAL_POINTS.forEach(x=>{const e=document.getElementById(prefix+x);e.placeholder=kind==='time'?'mm:ss':unit;e.inputMode=kind==='time'?'text':'decimal';});
  if(clear)clearRatedCalibration();
 }
-function ratedCalibrationValues(){
- const [kind]=zr30Selected();
- return RATED_CAL_POINTS.map(n=>{const v=document.getElementById('be-cal-'+n)?.value.trim();return kind==='time'?zr30Time(v):v&&/^\d{1,8}(\.\d{1,3})?$/.test(v)?Number(v):null;});
+function ratedCalibrationValues(division='MEN'){
+ const [kind]=zr30Selected(),prefix=division==='WOMEN'?'be-cal-w-':'be-cal-';
+ return RATED_CAL_POINTS.map(n=>{const v=document.getElementById(prefix+n)?.value.trim();return kind==='time'?zr30Time(v):v&&/^\d{1,8}(\.\d{1,3})?$/.test(v)?Number(v):null;});
 }
 function ratedCalibrationValid(direction){
- const [kind]=zr30Selected(),v=ratedCalibrationValues();
+ const [kind]=zr30Selected(),men=ratedCalibrationValues('MEN'),women=ratedCalibrationValues('WOMEN');
  const capRaw=document.getElementById('zr30-time-cap')?.value.trim(),cap=capRaw?zr30Time(capRaw):null;
- const ok=v.every(x=>x!==null&&Number.isFinite(x)&&x>=0&&(!['time','weight','distance','power'].includes(kind)||x>0)&&(!['reps','amrap','calories'].includes(kind)||Number.isInteger(x)))&&v.slice(1).every((x,i)=>direction==='lower'?x<v[i]:x>v[i])&&(kind!=='time'||!capRaw||(cap!==null&&v.every(x=>x<=cap)));
- const el=document.getElementById('be-cal-preview');if(el){el.textContent=ok?'Referencias válidas · 0 → 25 → 50 → 75 → 100':'Define las cinco referencias en orden de peor a mejor y dentro del cap.';el.style.color=ok?'var(--accent)':'#ff7b72';}
+ const valid=v=>v.every(x=>x!==null&&Number.isFinite(x)&&x>=0&&(!['time','weight','distance','power'].includes(kind)||x>0)&&(!['reps','amrap','calories'].includes(kind)||Number.isInteger(x)))&&v.slice(1).every((x,i)=>direction==='lower'?x<v[i]:x>v[i])&&(kind!=='time'||!capRaw||(cap!==null&&v.every(x=>x<=cap)));
+ const ok=valid(men)&&valid(women);
+ const el=document.getElementById('be-cal-preview');if(el){el.textContent=ok?'MEN y WOMEN válidos · 0 → 25 → 50 → 75 → 100':('Revisar '+[!valid(men)?'MEN':'',!valid(women)?'WOMEN':''].filter(Boolean).join(' y ')+': cinco referencias en orden y dentro del cap.');el.style.color=ok?'var(--accent)':'#ff7b72';}
  return ok;
 }
 async function loadRatedCalibration(key){
@@ -8005,17 +8019,37 @@ async function loadRatedCalibration(key){
  const {data,error}=await sb.from('zr30_contracts').select('*').eq('block_id',bid).maybeSingle();
  if(error){document.getElementById('zr30-editor-status').textContent='No se pudo consultar RATED 3.0: '+error.message;return;}
  if(!data)return;
+ const w=await sb.from('zr31_division_anchors').select('women_anchors').eq('block_id',bid).maybeSingle();
+ if(document.getElementById('be-block-id')?.value!==bid)return;
+ if(w.error){document.getElementById('zr30-editor-status').textContent=w.error.message;return;}
+ zr31FillContract(data,w.data?.women_anchors);
+ document.getElementById('zr30-editor-status').textContent=w.data?'Contrato dual publicado · cambios bloqueados si existen intentos.':'Contrato anterior: faltan referencias WOMEN. Si ya tiene intentos, utiliza otro bloque.';
+}
+function zr31FillContract(data,women){
  document.getElementById('zr30-kind').value=data.kind==='distance'?'distance_'+data.unit:data.kind;
  document.getElementById('zr30-round-size').value=data.round_size??'';
  document.getElementById('zr30-time-cap').value=data.cap_seconds?zr30Clock(data.cap_seconds):'';
  zr30EditorSync(false);
  RATED_CAL_POINTS.forEach((v,i)=>document.getElementById('be-cal-'+v).value=data.kind==='time'?zr30Clock(Number(data.anchors[i])):data.anchors[i]);
- document.getElementById('zr30-editor-status').textContent='Contrato RATED 3.0 publicado · la modificación está bloqueada al existir intentos.';
+ RATED_CAL_POINTS.forEach((v,i)=>document.getElementById('be-cal-w-'+v).value=women?.[i]==null?'':data.kind==='time'?zr30Clock(Number(women[i])):women[i]);
+ validateRatedDraft();
+}
+function zr31CopyAnchors(){
+ RATED_CAL_POINTS.forEach(v=>document.getElementById('be-cal-w-'+v).value=document.getElementById('be-cal-'+v).value);validateRatedDraft();
+}
+async function zr31LoadByKey(){
+ const key=document.getElementById('be-rating-key').value.trim();if(!key){showToast('Escribe la clave del benchmark');return;}
+ const {data:c,error}=await sb.rpc('zr31_benchmark',{p_key:key});if(error){alert(error.message);return;}
+ if(!c){showToast('No existe un benchmark dual publicado con esa clave');return;}
+ if(document.getElementById('be-rating-key').value.trim()!==key)return;
+ zr31FillContract(c,c.women_anchors);
+ ['gym','eng','bbl','str','spd','cap'].forEach((k,i)=>document.getElementById('be-r-'+k).value=c.weights[i]);validateRatedDraft();
+ document.getElementById('zr30-editor-status').textContent='Referencias recuperadas. Conserva exactamente el protocolo original (workout, cargas y estándares); el servidor verifica la coincidencia.';
 }
 async function saveRatedCalibration(blockId,direction){
  if(!ratedCalibrationValid(direction))return false;
  const [kind,unit]=zr30Selected(),capRaw=document.getElementById('zr30-time-cap').value.trim();
- const {error}=await sb.rpc('zr30_publish_contract',{p_block_id:blockId,p_kind:kind,p_unit:unit,p_round_size:kind==='amrap'?Number(document.getElementById('zr30-round-size').value):null,p_cap_seconds:kind==='time'&&capRaw?zr30Time(capRaw):null,p_anchors:ratedCalibrationValues()});
+ const {error}=await sb.rpc('zr31_publish_contract',{p_block_id:blockId,p_kind:kind,p_unit:unit,p_round_size:kind==='amrap'?Number(document.getElementById('zr30-round-size').value):null,p_cap_seconds:kind==='time'&&capRaw?zr30Time(capRaw):null,p_men:ratedCalibrationValues('MEN'),p_women:ratedCalibrationValues('WOMEN')});
  if(error){alert('El bloque se guardó, pero su contrato RATED no se publicó. No genera evidencia oficial hasta corregirlo. '+error.message);return false;}
  return true;
 }
@@ -8305,7 +8339,13 @@ async function openScoreLogger(blockId, blockName, format, e){
   if(loggerBlock?.is_rated){
     const {data,error}=await sb.from('zr30_contracts').select('*').eq('block_id',blockId).maybeSingle();
     if(error){alert('No se pudo cargar el contrato RATED: '+error.message);return;}
-    if(data){currentLoggerRatedContract=data;currentLoggerRatedSpec=zr30LoggerSpec(data);currentLoggerZcaSpec=null;}
+    if(data){
+      const [w,d]=await Promise.all([sb.from('zr31_division_anchors').select('block_id').eq('block_id',blockId).maybeSingle(),sb.rpc('zr31_my_division')]);
+      if(w.error||d.error){showToast('No se pudo validar RATED: '+(w.error?.message||d.error?.message));return;}
+      if(!w.data){showToast('RATED pendiente de calibración MEN/WOMEN. Contacta al director.');return;}
+      if(!d.data){showToast('Pide al director que asigne tu división RATED.');return;}
+      currentLoggerRatedContract={...data,division:d.data};currentLoggerRatedSpec=zr30LoggerSpec(data);currentLoggerZcaSpec=null;
+    }
   }
   document.getElementById('sl-title').textContent = blockName;
 
@@ -8317,7 +8357,7 @@ async function openScoreLogger(blockId, blockName, format, e){
   }
 
   if(currentLoggerRatedContract){
-    fieldsHtml+=`<div class="sl-cat-hint" style="margin:4px 0 12px">RATED · ${zenEsc(currentLoggerRatedContract.unit)} · ${currentLoggerRatedContract.kind==='amrap'?'Cada ronda: '+Number(currentLoggerRatedContract.round_size)+' reps · ':''}Se necesita verificación del coach y aprobación del director.</div>`;
+    fieldsHtml+=`<div class="sl-cat-hint" style="margin:4px 0 12px">RATED · ${zenEsc(currentLoggerRatedContract.division)} · ${zenEsc(currentLoggerRatedContract.unit)} · ${currentLoggerRatedContract.kind==='amrap'?'Cada ronda: '+Number(currentLoggerRatedContract.round_size)+' reps · ':''}Se necesita verificación del coach y aprobación del director.</div>`;
   }else if(loggerBlock?.is_rated){fieldsHtml+='<div class="sl-cat-hint">Prueba histórica sin contrato RATED 3.0. Puedes registrar el score, pero no alimentará el hexágono.</div>';}
   if(currentLoggerRatedContract?.kind==='weight'){
     currentCat='RX';
@@ -9118,8 +9158,44 @@ const zr30Queues=new Map();
 function zr30Director(){return zenCHStaffRole==='director'||currentUser?.id==='6005d37d-659f-4a32-9767-f1ad809297e5';}
 async function zenCoachRated(){
  const d=document.getElementById('zen-coach-tab-content');if(!d)return;
- d.innerHTML='<div id="zr30-director-panel"></div>';
+ d.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px"><button class="zen-coach-action primary" onclick="zr31OpenDivisions()">Divisiones de atletas</button></div><div id="zr30-director-panel"></div>';
  await zr30Panel('zr30-director-panel',zenCoachProgram);
+}
+let zr31DivState={offset:0,token:null};
+function zr31OpenDivisions(){
+ if(!zr30Director())return;
+ document.getElementById('zr31-divisions-modal')?.remove();
+ const m=document.createElement('div');m.id='zr31-divisions-modal';
+ m.style.cssText='position:fixed;inset:0;z-index:10055;background:var(--bg);color:var(--text);overflow:auto;padding:24px;box-sizing:border-box';
+ m.innerHTML=`<div style="max-width:800px;margin:auto">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>División competitiva RATED</h2><button class="zen-coach-action" onclick="document.getElementById('zr31-divisions-modal').remove()">Cerrar</button></div>
+ <p style="color:var(--text2);font-size:13px">Asigna la división de competencia de cada atleta. No cambia su programa ni es seleccionable por el atleta. Las marcas oficiales utilizan sus propias referencias.</p>
+ <div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0">
+ <input class="be-input" id="zr31-search" placeholder="Buscar atleta" style="flex:1;min-width:150px" onkeydown="if(event.key==='Enter')zr31LoadDivisions(0)">
+ <select class="be-select" id="zr31-program" onchange="zr31LoadDivisions(0)" style="width:auto"><option value="">Todos los programas</option><option value="hubmind">Competition Hub CrossFit</option><option value="hyrox">Competition Hub Hyrox</option><option value="compete">Compete</option></select>
+ <button class="zen-coach-action primary" onclick="zr31LoadDivisions(0)">Buscar</button></div>
+ <div id="zr31-division-list"></div></div>`;
+ document.body.appendChild(m);zr31LoadDivisions(0);
+}
+async function zr31LoadDivisions(offset=0){
+ const target=document.getElementById('zr31-division-list');if(!target)return;
+ const token=Symbol();zr31DivState={offset,token};target.textContent='Cargando atletas…';
+ const search=document.getElementById('zr31-search').value.trim(),program=document.getElementById('zr31-program').value||null;
+ const {data,error}=await sb.rpc('zr31_divisions',{p_search:search,p_program:program,p_offset:offset});
+ if(zr31DivState.token!==token||!document.getElementById('zr31-division-list'))return;
+ if(error){target.textContent=error.message;return;}
+ const rows=data||[],labels={hubmind:'Competition Hub CrossFit',hyrox:'Competition Hub Hyrox',compete:'Compete'};
+ target.innerHTML=rows.map(a=>`<article class="zen-coach-block" style="margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+ <div><strong>${zenEsc(a.full_name||'Atleta')}</strong><div style="color:var(--text2);font-size:12px">${zenEsc(labels[a.program]||a.program)} · ${a.division?zenEsc(a.division):'Sin asignar'}${a.locked?' · División bloqueada por resultados':''}</div></div>
+ <div style="display:flex;gap:7px;flex-wrap:wrap"><select class="be-select" id="zr31-choice-${a.id}" style="width:auto" ${a.locked?'disabled':''}><option value="">Sin asignar</option><option value="MEN" ${a.division==='MEN'?'selected':''}>MEN</option><option value="WOMEN" ${a.division==='WOMEN'?'selected':''}>WOMEN</option></select><button class="zen-coach-action primary" ${a.locked?'disabled':''} onclick="zr31SaveDivision('${a.id}')">Guardar</button></div></article>`).join('')||'<p>Sin atletas para esta búsqueda.</p>';
+ target.innerHTML+=`<div style="display:flex;justify-content:space-between;margin:16px 0"><button class="zen-coach-action" ${offset===0?'disabled':''} onclick="zr31LoadDivisions(${Math.max(0,offset-50)})">Anterior</button><button class="zen-coach-action" ${rows.length<50?'disabled':''} onclick="zr31LoadDivisions(${offset+50})">Siguiente</button></div>`;
+}
+async function zr31SaveDivision(athleteId){
+ const division=document.getElementById('zr31-choice-'+athleteId)?.value;
+ if(!['MEN','WOMEN'].includes(division)){showToast('Selecciona MEN o WOMEN');return;}
+ const {error}=await sb.rpc('zr31_set_division',{p_athlete_id:athleteId,p_division:division});
+ if(error){alert(error.message);return;}
+ showToast('División asignada');await zr31LoadDivisions(zr31DivState.offset);
 }
 async function zr30Panel(id,program=null,status='PENDING',offset=0){
  const host=document.getElementById(id);if(!host)return;
@@ -9130,12 +9206,12 @@ async function zr30Panel(id,program=null,status='PENDING',offset=0){
  if(error){host.textContent='RATED: '+error.message;return;}
  const rows=data||[],dir=zr30Director();
  const chips=(dir?Object.entries(ZR30_STATUS):[['PENDING',ZR30_STATUS.PENDING]]).map(([k,t])=>`<button class="zen-coach-tab ${k===status?'active':''}" onclick="zr30Switch('${id}','${k}')">${t}</button>`).join('');
- host.innerHTML=`<section class="zen-inbox" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">RATED 3.0 · Resultados</h3><button class="zen-coach-action" onclick="zr30Reload('${id}')">Actualizar</button></div>
+ host.innerHTML=`<section class="zen-inbox" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">RATED 3.1 · Resultados</h3><button class="zen-coach-action" onclick="zr30Reload('${id}')">Actualizar</button></div>
  <p style="color:var(--text2);font-size:12px">Resultados registrados con contrato nuevo. Los históricos quedan en sus workouts, no en esta bandeja.</p>
  <div style="display:flex;flex-wrap:wrap;gap:7px;margin:12px 0">${chips}</div>
  ${rows.map(x=>{const sid=String(x.score_id),url=/^https?:\/\/[^\s]+$/i.test(x.video_url||'')?x.video_url:null;return `<article class="zen-coach-block" style="margin-top:10px;border-radius:12px">
  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>${zenEsc(x.block_name)} · ${zenEsc(x.athlete_name||'Atleta')}</strong><span style="color:var(--accent)">${zenEsc(ZR30_STATUS[x.status]||x.status)}</span></div>
- <p style="font-size:18px;font-weight:700;margin:10px 0">${zenEsc(x.value)} ${x.kind==='weight'?'': ' · '+zenEsc(x.category)} · ${x.performance_score==null?'—':Number(x.performance_score).toFixed(1)+'/100 '+(x.status==='OFFICIAL'?'oficial':'provisional')}</p>
+ <p style="font-size:18px;font-weight:700;margin:10px 0">${zenEsc(x.value)} ${x.division?' · '+zenEsc(x.division):' · 3.0'} ${x.kind==='weight'?'': ' · '+zenEsc(x.category)} · ${x.performance_score==null?'—':Number(x.performance_score).toFixed(1)+'/100 '+(x.status==='OFFICIAL'?'oficial':'provisional')}</p>
  <div style="font-size:12px;color:var(--text2);white-space:pre-wrap">${zenEsc(x.workout)}</div>
  <div style="font-size:12px;color:var(--text2);margin-top:8px">Notas: ${zenEsc(x.notes||'Sin notas')}</div>
  ${url?`<a href="${zenEsc(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Abrir evidencia de video ↗</a>`:'<div style="font-size:12px;color:var(--text2)">Sin video adjunto</div>'}
@@ -9171,7 +9247,7 @@ async function zr30AthleteHistory(offset=0,entityId=null){
  const {data,error}=await sb.rpc('zr30_my_results',{p_offset:offset,p_entity_id:entityId});if(!document.getElementById('zr30-athlete-history'))return;
  if(error){modal.innerHTML+='<p>'+zenEsc(error.message)+'</p>';return;}
  const rows=data||[];window.zr30HistoryRows=rows;
- modal.innerHTML=`<button class="zen-coach-action" onclick="document.getElementById('zr30-athlete-history').remove()">Cerrar</button><h2>Mis resultados RATED</h2>${rows.map(x=>`<article class="zen-coach-block"><strong>${zenEsc(x.block_name)}</strong><p>${zenEsc(x.value)} · ${zenEsc(ZR30_STATUS[x.status]||x.status)}${x.performance_score==null?'':' · '+Number(x.performance_score).toFixed(1)+'/100'}</p>${x.reviewer_name?`<div>Coach: ${zenEsc(x.reviewer_name)}</div>`:''}${x.reason?`<p>${zenEsc(x.reason)}</p>`:''}${x.feedback?`<p>${zenEsc(x.feedback)}</p>`:''}<button class="zen-coach-action" onclick="zr30OpenWorkout('${x.score_id}')">Ver workout</button></article>`).join('')||'<p>Sin resultados RATED nuevos.</p>'}<button class="zen-coach-action" ${offset===0?'disabled':''} onclick="zr30AthleteHistory(${Math.max(0,offset-50)})">Anterior</button> <button class="zen-coach-action" ${rows.length<50?'disabled':''} onclick="zr30AthleteHistory(${offset+50})">Siguiente</button>${entityId?'<button class="zen-coach-action" onclick="zr30AthleteHistory(0)">Todos mis RATED</button>':''}`;
+ modal.innerHTML=`<button class="zen-coach-action" onclick="document.getElementById('zr30-athlete-history').remove()">Cerrar</button><h2>Mis resultados RATED</h2>${rows.map(x=>`<article class="zen-coach-block"><strong>${zenEsc(x.block_name)}</strong><p>${zenEsc(x.value)} · ${x.division?zenEsc(x.division)+' · ':''}${zenEsc(ZR30_STATUS[x.status]||x.status)}${x.performance_score==null?'':' · '+Number(x.performance_score).toFixed(1)+'/100'}</p>${x.reviewer_name?`<div>Coach: ${zenEsc(x.reviewer_name)}</div>`:''}${x.reason?`<p>${zenEsc(x.reason)}</p>`:''}${x.feedback?`<p>${zenEsc(x.feedback)}</p>`:''}<button class="zen-coach-action" onclick="zr30OpenWorkout('${x.score_id}')">Ver workout</button></article>`).join('')||'<p>Sin resultados RATED nuevos.</p>'}<button class="zen-coach-action" ${offset===0?'disabled':''} onclick="zr30AthleteHistory(${Math.max(0,offset-50)})">Anterior</button> <button class="zen-coach-action" ${rows.length<50?'disabled':''} onclick="zr30AthleteHistory(${offset+50})">Siguiente</button>${entityId?'<button class="zen-coach-action" onclick="zr30AthleteHistory(0)">Todos mis RATED</button>':''}`;
 }
 async function zr30OpenWorkout(id){
  const {data,error}=await sb.from('scores').select('id,block_id,value,logged_at').eq('id',id).eq('athlete_id',currentUser.id).maybeSingle();
