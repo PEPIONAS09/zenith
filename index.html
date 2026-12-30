@@ -1876,6 +1876,114 @@ body.za46-staff [data-za46-staff-only]{display:flex!important}
  body.za46-director .za46-shortcut{display:none}
 }
 </style>
+<style id="zenith-5-0-style">
+/* ZENITH 5.0 — cohesive workspace, responsive and theme-aware */
+:root{--z50-muted:#aaaeb6;--z50-soft:#8e959f;--z50-surface:#15171a;--z50-line:#34383e;--z50-good:#9be49e;--z50-warn:#eac17d}
+[data-theme="light"]{--z50-muted:#475569;--z50-soft:#64748b;--z50-surface:#f7f8fa;--z50-line:#d3d8e0;--z50-good:#166534;--z50-warn:#954d0e}
+.z50-wrap{padding:clamp(16px,2.5vw,30px);max-width:1500px;margin:auto;color:var(--text);min-width:0}
+.z50-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.z50-header h1{font:750 clamp(26px,3vw,36px)/1.13 var(--font-d);letter-spacing:-.035em;margin:0}
+.z50-header p,.z50-muted{color:var(--z50-muted);font-size:13px;line-height:1.55;margin:5px 0 0}
+.z50-action{min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--z50-line);border-radius:9px;background:var(--bg2);color:var(--text);font:650 13px var(--font-b);cursor:pointer;display:inline-flex;gap:7px;align-items:center;justify-content:center;text-align:center}
+.z50-action.primary{background:var(--accent-fill);color:var(--on-accent);border-color:var(--accent-fill)}
+.z50-action:disabled{opacity:.5;cursor:not-allowed}
+.z50-action:hover:not(:disabled){border-color:var(--accent)}
+.z50-action:focus-visible,.z50-select:focus-visible,button[data-dow]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.z50-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.z50-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.z50-metric{min-width:0;background:var(--z50-surface);border:1px solid var(--z50-line);border-radius:13px;padding:17px;text-align:left;display:flex;flex-direction:column;gap:8px;color:var(--text)}
+button.z50-metric{cursor:pointer}
+button.z50-metric:hover{border-color:var(--accent)}
+.z50-metric strong{font:750 clamp(26px,3vw,39px)/1.1 var(--font-b);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.z50-metric span{font-size:12px;color:var(--z50-muted);font-weight:600;line-height:1.35}
+.z50-metric small{font-size:11px;color:var(--z50-soft);line-height:1.35}
+.z50-columns{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:15px;align-items:start}
+.z50-card{border:1px solid var(--z50-line);border-radius:13px;background:var(--z50-surface);padding:18px;margin-bottom:15px;min-width:0}
+.z50-card h2{font:700 19px/1.25 var(--font-b);margin:0 0 12px;color:var(--text)}
+.z50-card h3{font:700 15px/1.25 var(--font-b);margin:0 0 6px}
+.z50-list{display:grid;gap:0}
+.z50-list-row{padding:13px 0;border-top:1px solid var(--z50-line);display:flex;align-items:center;gap:12px;justify-content:space-between;min-width:0;color:var(--text)}
+.z50-list-row:first-child{border-top:none}
+.z50-list-row>div{min-width:0;flex:1}
+.z50-list-row b,.z50-list-row strong{overflow-wrap:anywhere;font-size:14px}
+.z50-list-row small{display:block;color:var(--z50-muted);font-size:12px;line-height:1.45;margin-top:4px}
+.z50-tag{font-size:11px;font-weight:650;border:1px solid var(--z50-line);border-radius:999px;padding:5px 9px;display:inline-block;white-space:nowrap;color:var(--z50-muted)}
+.z50-tag.warn{color:var(--z50-warn);border-color:color-mix(in srgb,var(--z50-warn) 55%,var(--z50-line))}
+.z50-tag.good{color:var(--z50-good);border-color:color-mix(in srgb,var(--z50-good) 50%,var(--z50-line))}
+.z50-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.z50-select{min-height:45px;border-radius:9px;border:1px solid var(--z50-line);background:var(--bg2);color:var(--text);font:500 15px var(--font-b);padding:9px 12px;min-width:0;max-width:100%}
+.z50-error,.z50-empty{padding:20px;border:1px dashed var(--z50-line);border-radius:10px;color:var(--z50-muted);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.z50-error{color:var(--z50-warn)}
+.z50-progress{height:7px;background:var(--bg3);border-radius:8px;overflow:hidden;margin-top:8px}
+.z50-progress>span{display:block;height:100%;background:var(--accent-fill);border-radius:8px}
+.z50-axis{display:grid;grid-template-columns:minmax(95px,1fr) minmax(80px,2fr) 44px;gap:12px;align-items:center;padding:9px 0}
+.z50-axis .z50-progress{margin:0}
+.z50-perf-picker{display:grid;grid-template-columns:minmax(155px,1fr) minmax(200px,2fr);gap:10px;margin-bottom:18px}
+.z50-mob-shell{position:fixed;inset:0;z-index:220;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.z50-mob-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 15px 12px;background:var(--bg2);border-bottom:1px solid var(--z50-line);position:sticky;top:0;z-index:3}
+.z50-mob-nav{display:flex;gap:5px;flex-wrap:wrap;padding:8px;background:var(--bg2);border-bottom:1px solid var(--z50-line)}
+.z50-mob-nav button{flex:1;font-size:12px;padding:8px 5px}
+.z50-mob-nav button.active{color:var(--on-accent);background:var(--accent-fill)}
+#zen-ch-workspace.z50-inline{position:static!important;inset:auto!important;overflow:visible!important;z-index:auto!important;padding:24px 26px!important;background:transparent!important}
+#zen-ch-workspace.z50-inline>div{max-width:100%!important}
+#zen-ch-workspace.z50-inline .zen-inbox,#zen-ch-workspace.z50-inline .zen-coach-block{background:var(--z50-surface);border-color:var(--z50-line)}
+#zen-ch-workspace .zen-coach-action,#zen-ch-workspace .zen-coach-tab{min-height:44px;color:var(--text)}
+#zen-ch-workspace .zen-coach-action.primary,#zen-ch-workspace .zen-coach-tab.active{color:var(--on-accent);background:var(--accent-fill)}
+.desktop-sidebar .ds-nav-item{color:var(--z50-muted)!important}
+.desktop-sidebar .ds-nav-item.active,.desktop-sidebar .ds-nav-item:hover{color:var(--text)!important}
+.desktop-sidebar .za46-nav-label{color:var(--z50-soft)}
+.za46-week-controls button,.za46-week-controls select{color:var(--text)!important}
+.za46-roster-head p,.za46-person-copy small,.za46-roster-caption{color:var(--z50-muted)}
+.z50-program-toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.z50-program-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start;width:100%;min-width:0}
+.z50-block{border:1px solid var(--z50-line);border-radius:13px;overflow:hidden;background:var(--z50-surface);min-width:0}
+.z50-block-head{display:flex;align-items:flex-start;gap:10px;padding:16px;border-bottom:1px solid var(--z50-line)}
+.z50-block-head>div{min-width:0;flex:1}
+.z50-block-head h3{font:700 17px/1.35 var(--font-b);overflow-wrap:anywhere}
+.z50-block-head p{font-size:12px;color:var(--z50-muted);margin-top:4px;overflow-wrap:anywhere}
+.z50-block-body{padding:16px;color:var(--text);white-space:pre-wrap;font:500 14px/1.6 var(--font-b);overflow-wrap:anywhere}
+.z50-block-note{padding:12px 14px;background:var(--bg2);border-left:3px solid var(--accent);margin:0 16px 12px;color:var(--z50-muted);white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+.z50-block-foot{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 15px}
+.z50-block-foot .z50-action{flex:1;min-width:70px;min-height:41px}
+.z50-block-foot .z50-delete{color:#ed8b8b;flex:0 0 auto}
+[data-theme="light"] .z50-block-foot .z50-delete{color:#b91c1c}
+.z50-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%}
+#ds-days .ds-day-item,.z50-week-days button{min-height:45px;background:var(--bg2)!important;color:var(--text)!important;border:1px solid var(--z50-line)!important;border-radius:8px!important;text-align:center}
+#ds-days .ds-day-item.active,.z50-week-days button.active{background:var(--accent-fill)!important;color:var(--on-accent)!important;border-color:var(--accent-fill)!important}
+#ds-days .ds-day-item .ds-day-dot{background:var(--z50-soft)}
+#ds-days .ds-day-item .ds-day-dot.active{background:var(--accent)}
+#ds-days .ds-day-item.active .ds-day-dot{background:var(--on-accent)}
+#ds-content{display:block!important;padding:18px 26px 28px!important;min-width:0}
+#ds-panel-programa>div:nth-child(2){flex-wrap:wrap!important}
+#ds-days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));flex:1!important;min-width:min(100%,440px)!important}
+#ds-days button{padding:10px 7px!important}
+.z50-mobile-day{margin-bottom:14px}
+.z50-coach-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.z50-coach-menu button{min-height:52px}
+.za46-person{min-height:50px}
+@media(min-width:768px){#block-editor.open{max-width:920px!important}#ds-content .z50-program-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}}
+@media(max-width:1080px){.z50-columns{grid-template-columns:1fr}.z50-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+ .z50-wrap{padding:16px 12px 24px}.z50-header{margin-bottom:15px}.z50-header h1{font-size:27px}
+ .z50-metrics{gap:8px;margin-bottom:14px}.z50-metric{padding:12px;gap:6px}.z50-metric strong{font-size:28px}.z50-card{padding:14px;margin-bottom:12px}
+ .z50-columns,.z50-perf-picker,.z50-program-grid{grid-template-columns:minmax(0,1fr)}
+ .z50-select,.z50-mob-shell input,.z50-mob-shell textarea{font-size:16px!important}
+ .z50-list-row{align-items:flex-start;gap:8px}.z50-action{padding:9px 10px}.z50-list-row .z50-action{font-size:12px}
+ .z50-axis{grid-template-columns:96px minmax(0,1fr) 32px;gap:7px}
+ .z50-block-body{font-size:15px}.z50-block-head{padding:14px}.z50-block-foot{padding:10px 12px 13px}
+ .z50-week-days button{font-size:12px;padding:7px 3px;min-width:0}
+ #zen-ch-workspace .zen-coach-tab{padding:9px 10px;font-size:12px}
+ #zen-ch-workspace .zen-coach-block{overflow-wrap:anywhere}
+ .zen-coach-tabs{margin-bottom:13px}
+ #coach-overlay .co-header{align-items:center;flex-wrap:wrap}
+ #coach-overlay .co-title{flex:1;min-width:100px}
+ #coach-action-btns{flex:1 1 auto}
+ .topbar .za46-shortcut{padding:0 9px;white-space:nowrap}
+ .nav-btn{font-size:10px!important;min-width:0}
+ .block-editor .be-input,.block-editor .be-textarea,.block-editor .be-select{font-size:16px!important}
+}
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -1923,7 +2031,7 @@ body.za46-staff [data-za46-staff-only]{display:flex!important}
 />
 <path fill="currentColor" d=" M 430.40 509.83 Q 430.23 505.64 430.59 504.85 Q 432.45 500.84 435.86 493.66 C 437.01 491.23 439.44 490.79 442.16 490.79 Q 485.73 490.88 553.97 490.80 C 558.29 490.79 561.13 490.88 561.23 495.45 Q 561.27 497.19 559.91 499.18 Q 558.71 500.92 554.74 508.75 Q 552.93 512.34 548.50 512.34 Q 462.33 512.39 434.00 512.31 Q 432.15 512.31 430.74 510.68 A 1.47 1.46 23.4 0 1 430.40 509.83 Z"
 /></svg>
-    <div class="topbar-r"><button class="za46-shortcut" onclick="za46OpenRoster()" aria-label="Administrar atletas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 6a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"/></svg>Atletas</button>
+    <div class="topbar-r"><button class="za46-shortcut" onclick="z50Mobile('inicio')" aria-label="Command Center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 6a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"/></svg> Inicio</button>
       <button id="notif-btn" onclick="openNotifications()" aria-label="Notificaciones" style="position:relative;width:32px;height:32px;border-radius:50%;border:1px solid var(--border2);background:var(--bg2);color:var(--text2);cursor:pointer;font-size:15px"><svg class="zen-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="notif-badge" style="display:none;position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#ff4444;color:white;font:700 9px/16px var(--font-m);text-align:center"></span></button>
       <div style="position:relative">
         <div class="avatar" id="user-avatar" onclick="onAvatarClick()" style="overflow:hidden;padding:0">—</div>
@@ -1935,11 +2043,13 @@ body.za46-staff [data-za46-staff-only]{display:flex!important}
   <!-- DESKTOP TOP NAV -->
   <div class="desktop-sidebar" id="desktop-sidebar">
   <div class="za46-nav-group"><div class="za46-nav-label">Espacio de trabajo</div>
+    <button class="ds-nav-item" id="ds-tab-inicio" data-za46-director-only onclick="switchDsTab('inicio')"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Command Center</button>
+    <button class="ds-nav-item" id="ds-tab-performance" data-za46-director-only onclick="switchDsTab('performance')"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l6-6 4 4 8-9M16 6h5v5"/></svg></span>Rendimiento</button>
     <button class="ds-nav-item active" id="ds-tab-programa" onclick="switchDsTab('programa')"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="3.4" width="15.6" height="17.2" rx="1.5"/><path d="M8.6 3.4V2m6.8 1.4V2M8.2 9.4h7.6M8.2 13.4h7.6M8.2 17.2h4.4"/></svg></span>Programa</button>
     <button class="ds-nav-item" id="ds-tab-atletas" onclick="switchDsTab('atletas')"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="8.4" r="3.4"/><path d="M2.9 20.4c0-3.5 2.8-6.1 6.3-6.1s6.3 2.6 6.3 6.1"/><path d="M16.4 5.4a3.2 3.2 0 0 1 0 6.1M17.6 14.6c2.2.6 3.7 2.6 3.7 5"/></svg></span>Atletas</button>
     <button class="ds-nav-item" id="ds-tab-cumplimiento" onclick="switchDsTab('cumplimiento')"><span class="ds-ico">✓</span>Cumplimiento</button>
     <button class="ds-nav-item" id="ds-tab-libreria" onclick="switchDsTab('libreria')"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 9.6v4.8M6.1 7.4v9.2M17.9 7.4v9.2M21.2 9.6v4.8M6.1 12h11.8"/></svg></span>Librería</button>
-    <button class="ds-nav-item" data-za46-staff-only onclick="zenOpenCHWorkspace()"><span class="ds-ico">◆</span>Revisiones · Competition Hub</button>
+    <button class="ds-nav-item" id="ds-tab-reviews" data-za46-staff-only onclick="zenOpenCHWorkspace()"><span class="ds-ico">◆</span>Revisiones · Competition Hub</button>
   </div>
   <div class="ds-nav-divider"></div>
   <div class="za46-nav-group"><div class="za46-nav-label">Programas</div><div id="ds-prog-tabs"></div></div>
@@ -1961,6 +2071,9 @@ body.za46-staff [data-za46-staff-only]{display:flex!important}
 </div>
 
 <div class="desktop-main" id="desktop-main">
+    <div id="ds-panel-inicio" style="display:none"></div>
+    <div id="ds-panel-performance" style="display:none"></div>
+    <div id="ds-panel-reviews" style="display:none"></div>
     <!-- PROGRAMA TAB -->
     <div id="ds-panel-programa"><div class="za46-ds-header"><div><h1 id="za46-ds-title">Programación</h1><p id="za46-ds-subtitle">Semana de entrenamiento</p></div></div>
       <!-- Day chips row -->
@@ -1968,7 +2081,6 @@ body.za46-staff [data-za46-staff-only]{display:flex!important}
         <div id="ds-days" style="display:flex;gap:8px;flex-wrap:wrap;flex:1"></div>
         <div style="display:flex;gap:8px">
           <button data-za46-director-only onclick="openDsCopyWeek()" style="background:none;border:1px solid var(--border2);border-radius:2px;padding:6px 12px;font-family:var(--font-m);font-size:9px;color:var(--text3);cursor:pointer">⎘ Copiar sem</button>
-          <button data-za46-director-only id="ds-add-block-btn" style="background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:2px;padding:6px 14px;font-family:var(--font-m);font-size:9px;cursor:pointer;text-transform:uppercase;font-weight:500">+ Bloque</button>
         </div>
       </div>
       <div id="ds-content" style="padding:20px 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start"></div>
@@ -2114,8 +2226,8 @@ body.za46-staff [data-za46-staff-only]{display:flex!important}
 <!-- SCORE HISTORY OVERLAY -->
 <div class="block-editor" id="score-history-overlay">
   <div class="be-header">
-    <button class="ad-back" onclick="closeScoreHistory()">← Volver</button>
-    <div class="be-title" id="sh-title">Historial</div>
+    <button class="ad-back" onclick="closeOwnScoreHistory()">← Volver</button>
+    <div class="be-title" id="sh-own-title">Historial</div>
   </div>
   <div class="be-scroll" id="sh-content"></div>
 </div>
@@ -2506,8 +2618,8 @@ body.za46-staff [data-za46-staff-only]{display:flex!important}
     </div>
     <div class="be-field">
       <label class="be-label">Copiar a semana #</label>
-      <input class="be-input" id="copy-week-dest" type="number" min="1" max="12" placeholder="Ej: 2">
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--text3);margin-top:4px">El contenido de la semana destino será reemplazado</div>
+      <input class="be-input" id="copy-week-dest" type="number" min="1" max="10000" placeholder="Ej: 23">
+      <div style="font-family:var(--font-m);font-size:9px;color:var(--text3);margin-top:4px">Solo semanas vacías. No sobrescribe bloques ni copia RATED.</div>
     </div>
     <div class="be-field">
       <label class="be-label">Programa</label>
@@ -2737,7 +2849,7 @@ body.za46-staff [data-za46-staff-only]{display:flex!important}
     <button onclick="changeAthWeek(-1)" style="background:none;border:1px solid var(--border2);border-radius:2px;padding:5px 12px;font-family:var(--font-m);font-size:10px;color:var(--text2);cursor:pointer">← Ant</button>
     <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
       <div id="ath-week-label" style="font-family:var(--font-m);font-size:10px;color:var(--text3);letter-spacing:0.05em"></div><button id="zenith-date-ath" type="button" onclick="zenithOpenMonth(true)" class="zenith-calendar-trigger" aria-label="Abrir calendario mensual">Calendario</button>
-      <button onclick="openCopyAthWeek()" style="background:none;border:none;font-family:var(--font-m);font-size:9px;color:var(--accent);cursor:pointer;letter-spacing:0.05em">⎘ Copiar semana</button>
+      
     </div>
     <button onclick="changeAthWeek(1)" style="background:none;border:1px solid var(--border2);border-radius:2px;padding:5px 12px;font-family:var(--font-m);font-size:10px;color:var(--text2);cursor:pointer">Sig →</button>
   </div>
@@ -2746,56 +2858,6 @@ body.za46-staff [data-za46-staff-only]{display:flex!important}
 </div>
 
 <!-- BLOCK OVERRIDE EDITOR -->
-<div class="block-editor" id="override-editor" style="z-index:260">
-  <div class="be-header">
-    <button class="ad-back" onclick="closeOverrideEditor()">← Volver</button>
-    <div class="be-title" id="override-title">Personalizar bloque</div>
-  </div>
-  <div class="be-scroll">
-    <input type="hidden" id="override-block-id">
-    <input type="hidden" id="override-athlete-id">
-    <div style="margin-bottom:14px;padding:10px 14px;background:var(--bg2);border-radius:4px;border-left:2px solid var(--accent)">
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Override individual</div>
-      <div style="font-family:var(--font-m);font-size:10px;color:var(--text3)">Este cambio solo afecta a este atleta. El programa maestro no se modifica.</div>
-    </div>
-    <div class="be-field">
-      <label class="be-label">Contenido personalizado</label>
-      <textarea class="be-input" id="override-content" style="min-height:120px" placeholder="Deja vacío para usar el contenido del programa maestro..."></textarea>
-    </div>
-    <div class="be-field">
-      <label class="be-label">Nota del coach (privada)</label>
-      <textarea class="be-input" id="override-coach-note" style="min-height:60px" placeholder="Nota específica para este atleta..."></textarea>
-    </div>
-    <div class="be-field">
-      <label class="be-label">Meta / descripción</label>
-      <input class="be-input" id="override-meta" type="text" placeholder="Ej: Versión modificada para lesión...">
-    </div>
-    <div class="be-field">
-      <label class="be-label">Movimiento base (para % automático)</label>
-      <select class="be-select" id="override-base-movement">
-        <option value="">— Usar el del programa —</option>
-        <option value="Deadlift">Deadlift</option>
-        <option value="Back Squat">Back Squat</option>
-        <option value="Front Squat">Front Squat</option>
-        <option value="Bench Press">Bench Press</option>
-        <option value="Strict Press">Strict Press</option>
-        <option value="Clean & Jerk">Clean & Jerk</option>
-        <option value="Snatch">Snatch</option>
-        <option value="Power Clean">Power Clean</option>
-        <option value="Power Snatch">Power Snatch</option>
-      </select>
-    </div>
-    <div class="be-field">
-      <label class="be-label">Porcentaje (%)</label>
-      <input class="be-input" id="override-percentage" type="number" min="1" max="110" placeholder="Deja vacío para usar el del programa">
-    </div>
-    <button class="be-save" onclick="saveOverride()">Guardar override</button>
-    <button class="be-delete" id="override-delete-btn" onclick="deleteOverride()" style="display:none">Eliminar override</button>
-    <div id="override-msg" style="margin-top:10px;font-family:var(--font-m);font-size:10px;text-align:center;min-height:14px"></div>
-    <div style="height:24px"></div>
-  </div>
-</div>
-
 <!-- BLOCK EDITOR (COACH ONLY) -->
 <div class="block-editor" id="block-editor">
   <div class="be-header">
@@ -3005,6 +3067,7 @@ body.za46-staff [data-za46-staff-only]{display:flex!important}
       <label class="be-label">Scaling Beginner</label>
       <input class="be-input" id="be-beg" type="text" placeholder="Peso o descripción Beginner">
     </div>
+    <label style="display:flex;align-items:center;gap:10px;padding:12px 0;color:var(--text);font-size:13px"><input id="be-counts" type="checkbox" checked style="width:20px;height:20px;accent-color:var(--accent)"> Cuenta para cumplimiento</label>
     <button class="be-save" onclick="saveBlock()">Guardar bloque</button>
     <button class="be-delete" id="be-delete-btn" onclick="deleteBlock()" style="display:none">Eliminar bloque</button>
     <div style="height:24px"></div>
@@ -3283,7 +3346,7 @@ async function loadBlocks(programSlug, weekNum){
   const week = weekNum ?? currentWeekNumber ?? 1;
   const {data} = await sb.from('blocks').select('*')
     .eq('program_slug', programSlug)
-    .eq('week_number', week)
+    .eq('week_number', week).is('archived_at',null)
     .order('day_of_week').order('order_index');
 
   // Overrides del propio usuario: pueden esconder un bloque o moverlo de día
@@ -3419,10 +3482,12 @@ function openUserMenu(){
   menu.style.cssText = 'position:fixed;top:60px;right:16px;background:var(--bg2);border:1px solid var(--border2);border-radius:4px;z-index:300;min-width:180px;overflow:hidden;max-width:calc(100vw - 32px)';
   const isDark = (localStorage.getItem('z_theme')||'dark') === 'dark';
   const themeLabel = isDark ? '<svg class="zen-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>️ Modo claro' : '<svg class="zen-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg> Modo oscuro';
+  const commandBtn=za46IsDirector()?`<button onclick="document.getElementById('user-menu').remove();z50Show('inicio')" style="width:100%;padding:13px 16px;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);text-align:left">Command Center</button>`:'';
   const workspaceBtn = zenCHStaffRole ? `<button onclick="document.getElementById('user-menu').remove();zenOpenCHWorkspace()" style="width:100%;padding:13px 16px;background:none;border:none;border-bottom:1px solid var(--border);color:var(--accent);text-align:left;cursor:pointer">◆ Competition Hub · Coach Workspace</button>` : '';
   const coachBtn = isCoach ? `<button onclick="document.getElementById('user-menu').remove();openCoach()" style="width:100%;padding:13px 16px;background:none;border:none;border-bottom:1px solid var(--border);font-family:var(--font-m);font-size:11px;color:var(--text2);cursor:pointer;text-align:left;letter-spacing:0.05em">◎ Coach View</button>` : '';
   menu.innerHTML = `
     <div style="padding:10px 16px;font-family:var(--font-m);font-size:10px;color:var(--text3);border-bottom:1px solid var(--border)">${currentProfile?.full_name||'Mi cuenta'} · ${isCoach?'Coach':'Atleta'}</div>
+    ${commandBtn}
     ${coachBtn}
     ${workspaceBtn}
     <button onclick="document.getElementById('user-menu').remove();openMyProfile()" style="width:100%;padding:13px 16px;background:none;border:none;border-bottom:1px solid var(--border);font-family:var(--font-m);font-size:11px;color:var(--text);text-align:left;cursor:pointer"><svg class="zen-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l-1.8 1.8a1.7 1.7 0 0 0-1.9-.3l-1.1.5V21h-2.6v-2.1l-1.1-.5a1.7 1.7 0 0 0-1.9.3l-1.8-1.8a1.7 1.7 0 0 0 .3-1.9l-.5-1.1H5v-2.6h2.1l.5-1.1a1.7 1.7 0 0 0-.3-1.9l1.8-1.8a1.7 1.7 0 0 0 1.9.3l1.1-.5V4h2.6v2.1l1.1.5a1.7 1.7 0 0 0 1.9-.3l1.8 1.8a1.7 1.7 0 0 0-.3 1.9l.5 1.1H21v2.6h-2.1Z"/></svg> Mi perfil</button>
@@ -3457,37 +3522,31 @@ function complianceShortName(name){
 }
 
 async function loadComplianceMatrix(programSlug){
-  const week = programWeeks[programSlug] || 1;
-
-  const [pRes,bRes,cRes,sRes] = await Promise.all([
-    sb.from('profiles').select('id,full_name,program').eq('role','athlete').is('archived_at',null).eq('program',programSlug).order('full_name'),
-    sb.from('blocks').select('id,name,day_of_week,order_index,counts_for_compliance,rating_test_key')
-      .eq('program_slug',programSlug).eq('week_number',week)
-      .order('day_of_week').order('order_index'),
-    sb.from('training_completions').select('athlete_id,block_id'),
-    sb.from('scores').select('athlete_id,block_id')
-  ]);
-
-  if(pRes.error) throw pRes.error;
-  if(bRes.error) throw bRes.error;
-  if(cRes.error) throw cRes.error;
-  if(sRes.error) throw sRes.error;
-
-  const athletes=(pRes.data||[]);
-  const athleteIds=new Set(athletes.map(a=>a.id));
-  const blocks=(bRes.data||[]).filter(b=>b.counts_for_compliance !== false);
-  const blockIds=new Set(blocks.map(b=>b.id));
-  const done=new Set();
-
-  (cRes.data||[]).forEach(x=>{
-    if(athleteIds.has(x.athlete_id) && blockIds.has(x.block_id)) done.add(x.athlete_id+'|'+x.block_id);
-  });
-  // A valid submitted result is also evidence that the athlete performed the block.
-  (sRes.data||[]).forEach(x=>{
-    if(athleteIds.has(x.athlete_id) && blockIds.has(x.block_id)) done.add(x.athlete_id+'|'+x.block_id);
-  });
-
-  return {week,athletes,blocks,done};
+ const week=programWeeks[programSlug]||1;
+ const [pRes,bRes]=await Promise.all([
+   sb.from('profiles').select('id,full_name,program').eq('role','athlete').is('archived_at',null).eq('program',programSlug).order('full_name'),
+   sb.from('blocks').select('id,name,content,day_of_week,order_index,counts_for_compliance,rating_test_key').eq('program_slug',programSlug).eq('week_number',week).is('archived_at',null).order('day_of_week').order('order_index')
+ ]);
+ if(pRes.error||bRes.error)throw pRes.error||bRes.error;
+ const athletes=pRes.data||[],ids=new Set(athletes.map(a=>a.id)),blocks=(bRes.data||[]).filter(b=>b.counts_for_compliance!==false&&!['REST','DESCANSO','DESCANSO TOTAL','REST DAY','DAY OFF'].includes(String(b.name||'').trim().toUpperCase())&&!['','REST','DESCANSO','DESCANSO TOTAL','REST DAY','DAY OFF','POR PROGRAMAR'].includes(String(b.content||'').trim().toUpperCase())&&!/^Contenido pendiente/i.test(b.content||''));
+ const done=new Set(),skip=new Set(),blockIds=blocks.map(b=>b.id);
+ async function read(table,cols,chunk){
+   let rows=[],offset=0;
+   while(true){
+    let q=sb.from(table).select(cols).in('block_id',chunk).order('athlete_id').order('block_id');
+    if(table==='scores')q=q.order('id');
+    const {data,error}=await q.range(offset,offset+499);
+    if(error)throw error;rows.push(...(data||[]));if(!data||data.length<500)break;offset+=500;
+   }
+   return rows;
+ }
+ for(let i=0;i<blockIds.length;i+=50){
+  const chunk=blockIds.slice(i,i+50);
+  const [completions,scores,overrides]=await Promise.all([read('training_completions','athlete_id,block_id',chunk),read('scores','athlete_id,block_id',chunk),read('block_overrides','athlete_id,block_id,hidden,content',chunk)]);
+  [...completions,...scores].forEach(x=>{if(ids.has(x.athlete_id))done.add(x.athlete_id+'|'+x.block_id)});
+  overrides.forEach(x=>{if(ids.has(x.athlete_id)&&(x.hidden||['REST','DESCANSO','DESCANSO TOTAL','REST DAY','DAY OFF','POR PROGRAMAR'].includes(String(x.content||'').trim().toUpperCase())))skip.add(x.athlete_id+'|'+x.block_id)});
+ }
+ return {week,athletes,blocks,done,skip};
 }
 
 function complianceToolbar(targetId){
@@ -3509,10 +3568,10 @@ async function renderComplianceDashboard(){
   const el=document.getElementById('ds-compliance'); if(!el) return;
   el.innerHTML='<div class="attr-loading">Construyendo matriz...</div>';
   try{
-    const {week,athletes,blocks,done}=await loadComplianceMatrix(complianceProgram);
+    const {week,athletes,blocks,done,skip}=await loadComplianceMatrix(complianceProgram);
     const rows=athletes.map(a=>{
-      const completed=blocks.filter(b=>done.has(a.id+'|'+b.id)).length;
-      return {...a,completed,total:blocks.length};
+      const eligible=blocks.filter(b=>!skip.has(a.id+'|'+b.id));const completed=eligible.filter(b=>done.has(a.id+'|'+b.id)).length;
+      return {...a,completed,total:eligible.length};
     }).filter(a=>{
       if(complianceStatus==='complete') return a.total>0 && a.completed===a.total;
       if(complianceStatus==='pending') return a.completed<a.total;
@@ -3522,8 +3581,8 @@ async function renderComplianceDashboard(){
     const head=blocks.map(b=>`<th title="${b.name}" style="min-width:92px;max-width:130px;padding:9px 6px;font-family:var(--font-m);font-size:8px;color:var(--text3);font-weight:500;text-align:center;vertical-align:bottom;white-space:normal">${complianceShortName(b.name)}</th>`).join('');
     const body=rows.map(a=>{
       const cells=blocks.map(b=>{
-        const ok=done.has(a.id+'|'+b.id);
-        return `<td style="text-align:center;padding:10px 5px;border-top:1px solid var(--border);font-family:var(--font-m);font-size:13px;color:${ok?'var(--accent)':'var(--text3)'}">${ok?'✓':'—'}</td>`;
+        const inactive=skip.has(a.id+'|'+b.id),ok=!inactive&&done.has(a.id+'|'+b.id);
+        return `<td style="text-align:center;padding:10px 5px;border-top:1px solid var(--border);font-family:var(--font-m);font-size:13px;color:${ok?'var(--accent)':'var(--text3)'}">${inactive?'N/A':ok?'✓':'—'}</td>`;
       }).join('');
       const pct=a.total?Math.round(a.completed*100/a.total):0;
       return `<tr><td style="position:sticky;left:0;background:var(--bg);z-index:2;padding:10px 12px;border-top:1px solid var(--border);min-width:150px;font-size:12px;font-weight:600">${a.full_name}</td>${cells}<td style="padding:10px;border-top:1px solid var(--border);white-space:nowrap;font-family:var(--font-m);font-size:10px;text-align:right">${a.completed}/${a.total} · ${pct}%</td></tr>`;
@@ -3564,7 +3623,7 @@ async function renderMobileCompliance(){
   if(!el)return;
   el.innerHTML='<div class="attr-loading">Calculando...</div>';
   try{
-    const {week,athletes,blocks,done}=await loadComplianceMatrix(mobileComplianceProgram);
+    const {week,athletes,blocks,done,skip}=await loadComplianceMatrix(mobileComplianceProgram);
     if(f) f.innerHTML=
       `<select onchange="mobileComplianceProgram=this.value;renderMobileCompliance()" style="background:var(--bg2);border:1px solid var(--border2);color:var(--text);padding:8px;border-radius:2px;font-family:var(--font-m);font-size:10px">
         ${PROGRAMS.map(p=>`<option value="${p.slug}" ${p.slug===mobileComplianceProgram?'selected':''}>${p.label}</option>`).join('')}
@@ -3576,8 +3635,8 @@ async function renderMobileCompliance(){
       </select>`;
 
     const rows=athletes.map(a=>{
-      const completed=blocks.filter(b=>done.has(a.id+'|'+b.id)).length;
-      return {...a,completed,total:blocks.length};
+      const eligible=blocks.filter(b=>!skip.has(a.id+'|'+b.id));const completed=eligible.filter(b=>done.has(a.id+'|'+b.id)).length;
+      return {...a,completed,total:eligible.length};
     }).filter(a=>{
       if(mobileComplianceStatus==='complete') return a.total>0 && a.completed===a.total;
       if(mobileComplianceStatus==='pending') return a.completed<a.total;
@@ -3588,8 +3647,8 @@ async function renderMobileCompliance(){
       (rows.map(a=>{
         const pct=a.total?Math.round(a.completed*100/a.total):0;
         const chips=blocks.map(b=>{
-          const ok=done.has(a.id+'|'+b.id);
-          return `<div title="${b.name}" style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--border);font-family:var(--font-m);font-size:9px"><span>${complianceShortName(b.name)}</span><span style="color:${ok?'var(--accent)':'var(--text3)'}">${ok?'✓':'—'}</span></div>`;
+          const inactive=skip.has(a.id+'|'+b.id),ok=!inactive&&done.has(a.id+'|'+b.id);
+          return `<div title="${b.name}" style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--border);font-family:var(--font-m);font-size:9px"><span>${complianceShortName(b.name)}</span><span style="color:${ok?'var(--accent)':'var(--text3)'}">${inactive?'N/A':ok?'✓':'—'}</span></div>`;
         }).join('');
         return `<div style="padding:12px;border:1px solid var(--border);border-radius:3px;margin-bottom:10px">
           <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:8px"><strong style="font-size:13px">${a.full_name}</strong><span style="font-family:var(--font-m);font-size:10px">${a.completed}/${a.total} · ${pct}%</span></div>
@@ -4324,7 +4383,7 @@ function backToList(){
 }
 
 // BLOCK EDITOR
-async function openBlockEditor(blockId, e){ e.stopPropagation();
+async function openBlockEditor(blockId, e){ if(!za46IsDirector())return; e.stopPropagation();
   // Search in both allBlocks and athWeekBlocks
   const allB = [
     ...Object.values(allBlocks).flat(),
@@ -4343,6 +4402,7 @@ async function openBlockEditor(blockId, e){ e.stopPropagation();
   document.getElementById('be-coach-note').value = b.coach_note||'';
   document.getElementById('be-score-format').value = b.score_format||'text';
   document.getElementById('be-leaderboard').checked = !!b.leaderboard_key;
+  document.getElementById('be-counts').checked = b.counts_for_compliance !== false;
   olyDraft = parseSetsConfig(b) ? JSON.parse(JSON.stringify(parseSetsConfig(b))) : [];
   renderOlyDraft(); syncOlyField();
   document.getElementById('be-rated').checked = !!b.is_rated;
@@ -4371,6 +4431,7 @@ async function openBlockEditor(blockId, e){ e.stopPropagation();
   document.getElementById('block-editor').classList.add('open');
 }
 function openNewBlock(dow, prog, week){
+  if(!za46IsDirector())return;
   // La semana DEBE venir del programa que se está viendo. La global
   // currentWeekNumber sigue al programa del coach, y si no coinciden
   // el bloque se guarda en otra semana y desaparece de la vista.
@@ -4378,6 +4439,12 @@ function openNewBlock(dow, prog, week){
   document.getElementById('be-block-id').value = '';
   document.getElementById('be-name').value = '';
   document.getElementById('be-meta').value = '';
+  document.getElementById('be-score-format').value = 'text';
+  document.getElementById('be-leaderboard').checked = false;
+  document.getElementById('be-base-movement').value = '';
+  document.getElementById('be-percentage').value = '';
+  document.getElementById('be-exercise-id').value = '';
+  document.getElementById('be-counts').checked = true;
   document.getElementById('be-program').value = prog;
   document.getElementById('be-week-num').value = semana;
   document.getElementById('be-day').value = dow;
@@ -4447,6 +4514,7 @@ function syncOlyField(){
 }
 
 async function saveBlock(){
+  if(!za46IsDirector())return;
   if(document.getElementById('be-rated').checked)zr30EditorSync(false);
   const id = document.getElementById('be-block-id').value;
   const prog = document.getElementById('be-program').value;
@@ -4462,6 +4530,7 @@ async function saveBlock(){
     coach_note: document.getElementById('be-coach-note').value,
     score_format: document.getElementById('be-score-format')?.value || 'text',
     score_type: document.getElementById('be-score-type').value,
+    counts_for_compliance:document.getElementById('be-counts').checked,
     is_rated: !!document.getElementById('be-rated')?.checked,
     rating_test_key: document.getElementById('be-rated')?.checked ? (document.getElementById('be-rating-key')?.value.trim() || null) : null,
     rating_direction: document.getElementById('be-rated')?.checked ? (document.getElementById('be-rating-direction')?.value || 'higher') : null,
@@ -4549,8 +4618,12 @@ async function saveBlock(){
     console.error('saveBlock sin filas:', {data, id, res});
     return;
   }
-  if(data.is_rated && !await saveRatedCalibration(res[0].id,data.rating_direction)) return;
+  if(data.is_rated && !await saveRatedCalibration(res[0].id,data.rating_direction)){document.getElementById('be-block-id').value=res[0].id;return;}
   closeBlockEditor();
+  if((isDesktop()&&dsCurrentTab==='programa')||(!isDesktop()&&zenCoachProgram&&zenCoachTab==='program'&&document.getElementById('coach-overlay')?.classList.contains('open'))){
+    currentWeekNumber=programWeeks[currentProfile.program]||1;
+    showToast('Bloque guardado');await z50RefreshProgramming();return;
+  }
   currentWeekNumber = weekNum;
 
   // If we are in athlete week view, reload that view
@@ -4565,22 +4638,7 @@ async function saveBlock(){
   }
 }
 
-async function deleteBlock(){
-  const id = document.getElementById('be-block-id').value;
-  if(!id) return;
-  if(!confirm('Eliminar este bloque de esta semana?')) return;
-  const allB = Object.values(allBlocks).flat();
-  const b = allB.find(x=>x.id===id);
-  const prog = b?.program_slug || currentProfile?.program || 'compete';
-  const weekNum = b?.week_number || currentWeekNumber || 1;
-  await sb.from('blocks').delete().eq('id', id);
-  closeBlockEditor();
-  await loadBlocks(prog, weekNum);
-  initHome();
-  initWeek();
-}
-
-
+async function deleteBlock(){const id=document.getElementById('be-block-id').value;if(id)await z50DeleteBlock(id)}
 
 // ── HOME STATS (dynamic PRs) ──────────────────────────
 const PR_HOME_COMPETE = ['Deadlift','Snatch','Clean & Jerk'];
@@ -5087,9 +5145,9 @@ async function deletePR(){
 }
 
 // ── SCORE HISTORY ─────────────────────────────────────
-async function openScoreHistory(blockId, btnEl){
+async function openOwnScoreHistory(blockId, btnEl){
   const blockName = typeof btnEl === 'string' ? btnEl : btnEl.dataset.bname;
-  document.getElementById('sh-title').textContent = blockName;
+  document.getElementById('sh-own-title').textContent = blockName;
   document.getElementById('sh-content').innerHTML = '<div style="padding:20px;font-family:var(--font-m);font-size:10px;color:var(--text3)">Cargando...</div>';
   document.getElementById('score-history-overlay').classList.add('open');
 
@@ -5193,7 +5251,7 @@ async function openScoreHistory(blockId, btnEl){
     listHtml + '<div style="height:24px"></div>';
 }
 
-function closeScoreHistory(){ document.getElementById('score-history-overlay').classList.remove('open'); }
+function closeOwnScoreHistory(){ document.getElementById('score-history-overlay').classList.remove('open'); }
 
 // ── COACH SCORES VIEW ─────────────────────────────────
 async function renderAthScores(id){
@@ -5447,15 +5505,11 @@ async function openAthWeek(){
 }
 
 async function loadAthWeekBlocks(a){
-  const prog = a?.program || athleteProgs[a?.id] || 'compete';
-  const baseWeek = programWeeks[prog] || 1;
-  const week = zenithCalendar[prog]?.enabled ? baseWeek + athWeekOffset : Math.max(1, baseWeek + athWeekOffset);
-  const {data} = await sb.from('blocks').select('*')
-    .eq('program_slug', prog)
-    .eq('week_number', week)
-    .order('day_of_week').order('order_index');
-  athWeekBlocks = {};
-  if(data) data.forEach(b=>{ if(!athWeekBlocks[b.day_of_week]) athWeekBlocks[b.day_of_week]=[]; athWeekBlocks[b.day_of_week].push(b); });
+ const prog=a?.program||'compete',baseWeek=programWeeks[prog]||1,week=zenithCalendar[prog]?.enabled?baseWeek+athWeekOffset:Math.max(1,baseWeek+athWeekOffset);
+ const [b,o]=await Promise.all([sb.from('blocks').select('*').eq('program_slug',prog).eq('week_number',week).is('archived_at',null).order('day_of_week').order('order_index'),sb.from('block_overrides').select('*').eq('athlete_id',a.id)]);
+ if(currentAthWeekProfile?.id!==a.id)return;if(b.error||o.error){showToast((b.error||o.error).message);athWeekBlocks={};return}
+ athleteOverrides=Object.fromEntries((o.data||[]).map(x=>[x.block_id,x]));
+ athWeekBlocks={};(b.data||[]).forEach(x=>{const o=athleteOverrides[x.id],day=o?.hidden?x.day_of_week:(o?.day_of_week??x.day_of_week);(athWeekBlocks[day]??=[]).push(x)});
 }
 
 async function changeAthWeek(dir){
@@ -5503,10 +5557,10 @@ function renderAthWeek(a){
 
     if(!blocks.length){
       div.innerHTML = '<div class="rest-view"><div class="rest-line"></div><div class="rest-txt">Sin sesión publicada</div><div class="rest-line"></div></div>' +
-        `<div style="padding:0 16px">${renderAddBlockBtn(dow, prog)}</div>`;
+        `<div style="padding:0 16px"></div>`;
     } else {
       const blocksHtml = blocks.map((b,i) => renderBlockCoachView(b, i, blocks.length)).join('');
-      div.innerHTML = `<div class="blocks">${blocksHtml}${renderAddBlockBtn(dow, prog)}</div>`;
+      div.innerHTML = `<div class="blocks">${blocksHtml}</div>`;
     }
     content.appendChild(div);
     blocks.forEach(b => loadAthBlockScores(b.id, a.id));
@@ -5514,7 +5568,7 @@ function renderAthWeek(a){
 }
 
 
-function openBlockEditorAth(blockId, e){
+function openBlockEditorAth(blockId, e){return openOverrideEditor(blockId,e); /* old route */
   e.stopPropagation();
   // Find block in athWeekBlocks
   const allB = Object.values(athWeekBlocks).flat();
@@ -5526,58 +5580,7 @@ function openBlockEditorAth(blockId, e){
   openBlockEditor(blockId, e);
 }
 
-function renderBlockCoachView(b, index, total){
-  return `<div class="block" id="athblk-${b.id}" data-order="${b.order_index}">
-    <div class="block-hdr" onclick="toggleAthBlock('${b.id}')">
-      <div class="block-dot" style="background:${b.color}"></div>
-      <div class="block-info">
-        <div class="block-name">${b.name} ${athleteOverrides['${b.id}'] ? '<span style="font-size:9px;color:var(--accent);font-family:var(--font-m)">★ override</span>' : ''}</div>
-        <div class="block-meta">${athleteOverrides['${b.id}']?.meta || b.meta||''}</div>
-      </div>
-      <div style="display:flex;gap:4px;align-items:center">
-        <button onclick="moveAthBlock('${b.id}',-1,event)" style="background:none;border:none;color:var(--text3);cursor:pointer;padding:2px 4px;font-size:12px" ${index===0?'disabled':''}>↑</button>
-        <button onclick="moveAthBlock('${b.id}',1,event)" style="background:none;border:none;color:var(--text3);cursor:pointer;padding:2px 4px;font-size:12px" ${index===total-1?'disabled':''}>↓</button>
-        <div class="block-chev">▾</div>
-      </div>
-    </div>
-    <div class="block-body">
-      ${(()=>{
-        const ov = currentOverrides[b.id];
-        const content = ov?.content || b.content || '';
-        const bm = ov?.base_movement || b.base_movement;
-        const pct = ov?.percentage || b.percentage;
-        const hasOverride = ov && (ov.content || ov.base_movement);
-        return (hasOverride ? '<div style="font-family:var(--font-m);font-size:8px;color:var(--accent);margin-bottom:4px;letter-spacing:0.05em">★ Personalizado</div>' : '') +
-          '<div class="block-text">' + content + '</div>' +
-          ((bm && pct && b.score_format === 'weight_reps') ? renderAutoWeight({...b, base_movement:bm, percentage:pct}) : '');
-      })()}
-      ${b.youtube_url ? '<button onclick="openDemoVideo(\'' + b.youtube_url + '\',event)" style="margin-top:8px;width:100%;background:none;border:1px solid var(--border2);border-radius:2px;padding:8px;font-family:var(--font-m);font-size:10px;color:var(--accent);cursor:pointer;text-transform:uppercase;letter-spacing:0.08em">▶ DEMO</button>' : ''}
-      <div class="pct-grid">
-        <div class="pct-cell"><div class="pct-lbl">Scaling RX</div><div class="pct-val" style="font-size:11px">${b.scaling_rx||'—'}</div></div>
-        <div class="pct-cell"><div class="pct-lbl">Score</div><div class="pct-val" style="font-size:10px">${b.score_type||'—'}</div></div>
-      </div>
-      ${b.coach_note ? '<div class="coach-note"><div class="cn-lbl">Coach</div><div class="cn-text">' + b.coach_note + '</div></div>' : ''}
-      <div id="override-indicator-${b.id}" style="display:none;margin-bottom:8px;padding:4px 10px;background:#0d1f1a;border-radius:2px;font-family:var(--font-m);font-size:9px;color:var(--accent)">★ Override activo para este atleta</div>
-      <div class="score-sec">
-        <div class="score-lbl">Último score</div>
-        <div class="scores-list" id="athsclist-${b.id}"><div style="font-family:var(--font-m);font-size:10px;color:var(--text3)">Sin scores.</div></div>
-      </div>
-      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
-        <button onclick="openBlockEditorAth('${b.id}',event)" style="flex:1;background:none;border:1px solid var(--border2);border-radius:2px;padding:7px;font-family:var(--font-m);font-size:9px;color:var(--text3);cursor:pointer;text-transform:uppercase;letter-spacing:0.05em"><svg class="zen-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/></svg> Maestro</button>
-        <button onclick="openOverrideEditor('${b.id}',event)" style="flex:1;background:none;border:1px solid var(--accent);border-radius:2px;padding:7px;font-family:var(--font-m);font-size:9px;color:var(--accent);cursor:pointer;text-transform:uppercase;letter-spacing:0.05em">★ Personalizar</button>
-      </div>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <button onclick="copyBlock('${b.id}',event)" style="flex:1;background:none;border:1px solid var(--border2);border-radius:2px;padding:7px;font-family:var(--font-m);font-size:9px;color:var(--text3);cursor:pointer;text-transform:uppercase;letter-spacing:0.05em">⎘</button>
-        <button onclick="moveAthBlock('${b.id}',-1,event)" style="background:none;border:1px solid var(--border2);border-radius:2px;padding:7px 10px;font-size:11px;color:var(--text3);cursor:pointer">↑</button>
-        <button onclick="moveAthBlock('${b.id}',1,event)" style="background:none;border:1px solid var(--border2);border-radius:2px;padding:7px 10px;font-size:11px;color:var(--text3);cursor:pointer">↓</button>
-        <button onclick="confirmDeleteAthBlock('${b.id}','${b.name}',event)" style="flex:1;background:none;border:1px solid #ff4444;border-radius:2px;padding:7px;font-family:var(--font-m);font-size:9px;color:#ff4444;cursor:pointer;text-transform:uppercase;letter-spacing:0.05em">✕</button>
-      </div>
-      <div id="replace-btn-${b.id}"></div>
-    </div>
-  </div>`;
-}
-
-
+function renderBlockCoachView(b,index,total){return z50IndividualCard(b,athleteOverrides[b.id],'mobile')}
 
 async function replaceBlock(blockId, e){
   e.stopPropagation();
@@ -5634,6 +5637,7 @@ async function replaceBlock(blockId, e){
 }
 
 async function moveAthBlock(blockId, dir, e){
+  e?.stopPropagation();showToast('Usa Personalizar para mover el bloque del atleta');return;
   e.stopPropagation();
   const allB = Object.values(athWeekBlocks).flat();
   const b = allB.find(x=>x.id===blockId);
@@ -6191,26 +6195,28 @@ async function initDesktop(){
   // Program tabs
   renderDsProgTabs();
 
-  // Load week
-  await loadDsWeek();
+  // Director starts at live command center; reviewers retain their workspace.
+  await switchDsTab(za46IsDirector()?'inicio':'programa');
 }
 
-function switchDsTab(tab){
+async function switchDsTab(tab){
+  const tabs=['inicio','performance','programa','atletas','cumplimiento','libreria','reviews'];
+  if(!tabs.includes(tab)||(['inicio','performance'].includes(tab)&&!za46IsDirector())||(tab==='reviews'&&!zenCHStaffRole))return;
   if(tab==='programa')dsCurrentAthlete=null;
-  dsCurrentTab = tab;
-  ['programa','atletas','cumplimiento','libreria'].forEach(t => {
-    const panel = document.getElementById('ds-panel-' + t);
-    if(panel) panel.style.display = t === tab ? 'block' : 'none';
-    const btn = document.getElementById('ds-tab-' + t);
-    if(btn) btn.classList.toggle('active', t === tab);
+  dsCurrentTab=tab;
+  tabs.forEach(t=>{
+    const panel=document.getElementById('ds-panel-'+t);if(panel)panel.style.display=t===tab?'block':'none';
+    const btn=document.getElementById('ds-tab-'+t);if(btn){btn.classList.toggle('active',t===tab);btn.setAttribute('aria-current',t===tab?'page':'false')}
   });
-  if(tab === 'programa') loadDsWeek();
-  if(tab === 'atletas') {
-    if(dsCurrentAthlete) renderDsAthletePage(dsCurrentAthlete);
-    else renderDsAthleteList();
-  }
-  if(tab === 'cumplimiento') renderComplianceDashboard();
-  if(tab === 'libreria') openExLibraryDesktop();
+  const wk=document.querySelector('.za46-week-controls')?.parentElement;if(wk)wk.style.display=['programa','atletas'].includes(tab)?'flex':'none';
+  const desktop=document.getElementById('desktop-main');if(desktop)desktop.scrollTop=0;
+  if(tab==='inicio')return z50RenderOverview();
+  if(tab==='performance')return z50RenderPerformance();
+  if(tab==='reviews')return zenOpenCHWorkspace();
+  if(tab==='programa')return loadDsWeek();
+  if(tab==='atletas'){if(dsCurrentAthlete)return renderDsAthletePage(dsCurrentAthlete);renderDsAthleteList();}
+  if(tab==='cumplimiento')return renderComplianceDashboard();
+  if(tab==='libreria')return openExLibraryDesktop();
 }
 
 async function refreshDsWeekContext(){
@@ -6223,7 +6229,7 @@ async function refreshDsWeekContext(){
     await renderComplianceDashboard();
     return;
   }
-  if(dsCurrentTab === 'libreria') return;
+  if(dsCurrentTab !== 'programa') return;
   await loadDsWeek();
 }
 
@@ -6367,66 +6373,16 @@ function renderDsWeekPicker(activeWeek){
     .map(w=>`<option value="${w}" ${w===activeWeek?'selected':''}>Semana ${w}</option>`).join('');
 }
 
-async function loadDsWeek(){
-  const requestedProg=dsCurrentProg,requestedOffset=dsWeekOffset;
-  const baseWeek = programWeeks[dsCurrentProg] || 1;
-  const weekNum = Math.max(1, baseWeek + dsWeekOffset);
-
-  document.getElementById('ds-week-label').textContent = 'Semana ' + weekNum + (dsWeekOffset===0?' · actual':'');
-  renderDsWeekPicker(weekNum);
-  document.getElementById('za46-ds-title').textContent=progLabelOf(dsCurrentProg);
-  document.getElementById('za46-ds-subtitle').textContent='Semana '+weekNum+' · '+getMainWeekDates(dsWeekOffset);
-
-  const {data,error} = await sb.from('blocks').select('*')
-    .eq('program_slug', requestedProg)
-    .eq('week_number', weekNum)
-    .order('day_of_week').order('order_index');
-
-  if(requestedProg!==dsCurrentProg||requestedOffset!==dsWeekOffset||dsCurrentTab!=='programa')return;
-  if(error){document.getElementById('ds-content').innerHTML='<div class="za46-empty">No se pudo cargar la programación. Vuelve a intentar.</div>';return;}
-  // Group by day
-  const byDay = {};
-  if(data) data.forEach(b => { if(!byDay[b.day_of_week]) byDay[b.day_of_week]=[]; byDay[b.day_of_week].push(b); });
-
-  // Render day list
-  const activeDow = dsCurrentDay !== null ? dsCurrentDay : todayDow;
-  const daysEl = document.getElementById('ds-days');
-  if(daysEl) daysEl.innerHTML = DS_DAY_ORDER.map(dow => {
-    const blocks = byDay[dow] || [];
-    const hasContent = blocks.some(b => b.content && b.content !== 'Por programar' && !b.content.startsWith('Contenido pendiente'));
-    return `<button class="ds-day-item ${dow===activeDow?'active':''}" onclick="selectDsDay(${dow})" data-dow="${dow}">
-      ${DS_DAYS[dow]}
-      <div class="ds-day-dot ${hasContent?'active':''}"></div>
-    </button>`;
-  }).join('');
-
-  // Auto select today
-  if(dsCurrentDay === null){
-    dsCurrentDay = todayDow;
-    renderDsDayContent(byDay[todayDow] || [], todayDow);
-  } else {
-    renderDsDayContent(byDay[dsCurrentDay] || [], dsCurrentDay);
-  }
-  // Re-apply theme after render
-  const savedTheme = localStorage.getItem('z_theme') || 'dark';
-  if(savedTheme === 'light') setTimeout(()=>applyTheme('light'), 50);
-}
-
+async function loadDsWeek(){return z50LoadDesktopWeek()}
 function selectDsDay(dow){
-  dsCurrentDay = dow;
-  document.querySelectorAll('.ds-day-item').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.ds-day-item').forEach(el => {
-    if(el.textContent.trim().startsWith(DS_DAYS[dow])) el.classList.add('active');
-  });
-  if(dsCurrentAthlete){
-    // In ath mode: show athlete blocks for this day
-    renderDsDayContent(dsAthleteBlocks[dow] || [], dow);
-  } else {
-    loadDsWeek();
-  }
+ if(!Z50_DAYS[dow])return;dsCurrentDay=dow;
+ if(dsCurrentAthlete){selectDsAthDay(dow);return}
+ z50RenderDesktopDay();
 }
 
 function renderDsDayContent(blocks, dow){
+  if(dsCurrentAthlete&&dsCurrentTab==='atletas'){selectDsAthDay(dow);return;}
+  if(!dsCurrentAthlete){z50RenderDesktopDay();return;}
   const main = document.getElementById('ds-content');
   if(!main) return;
   const baseWeek = programWeeks[dsCurrentProg] || 1;
@@ -6497,6 +6453,7 @@ function toggleDsBlock(id){
 }
 
 async function openBlockEditorDs(blockId){
+  if(!za46IsDirector())return;
   // Fetch block directly from Supabase since desktop uses its own data
   const {data: b, error} = await sb.from('blocks').select('*').eq('id', blockId).single();
   if(!b || error){ showToast('Error al cargar bloque', true); return; }
@@ -6512,6 +6469,7 @@ async function openBlockEditorDs(blockId){
   document.getElementById('be-coach-note').value = b.coach_note||'';
   document.getElementById('be-score-format').value = b.score_format||'text';
   document.getElementById('be-leaderboard').checked = !!b.leaderboard_key;
+  document.getElementById('be-counts').checked = b.counts_for_compliance !== false;
   olyDraft = parseSetsConfig(b) ? JSON.parse(JSON.stringify(parseSetsConfig(b))) : [];
   renderOlyDraft(); syncOlyField();
   document.getElementById('be-rated').checked = !!b.is_rated;
@@ -6568,34 +6526,8 @@ function exitAthMode(){
   document.getElementById('ds-right-content').innerHTML = '<div style="padding:16px"><div class="ds-right-title">ZENITH</div><div style="font-family:var(--font-m);font-size:10px;color:var(--text3)">Selecciona un atleta para ver sus PRs</div></div>';
 }
 
-async function openDsOverride(blockId){
-  currentOverrideBlockId = blockId;
-  const b = (dsAthleteBlocks[Object.keys(dsAthleteBlocks).find(d => dsAthleteBlocks[d].find(x=>x.id===blockId))] || []).find(x=>x.id===blockId);
-  const ov = dsAthleteOverrides[blockId];
-
-  document.getElementById('override-title').textContent = 'Override: ' + (b?.name || 'Bloque');
-  document.getElementById('override-block-id').value = blockId;
-  document.getElementById('override-athlete-id').value = dsCurrentAthlete?.id || '';
-  document.getElementById('override-content').value = ov?.content || '';
-  document.getElementById('override-coach-note').value = ov?.coach_note || '';
-  document.getElementById('override-meta').value = ov?.meta || '';
-  document.getElementById('override-base-movement').value = ov?.base_movement || '';
-  document.getElementById('override-percentage').value = ov?.percentage || '';
-  document.getElementById('override-msg').textContent = '';
-  document.getElementById('override-delete-btn').style.display = ov ? 'block' : 'none';
-  document.getElementById('override-editor').classList.add('open');
-}
-
-async function deleteDsOverride(blockId){
-  if(!dsCurrentAthlete) return;
-  if(!confirm('¿Eliminar el override? El atleta volverá a ver el programa maestro.')) return;
-  await sb.from('block_overrides').delete()
-    .eq('athlete_id', dsCurrentAthlete.id)
-    .eq('block_id', blockId);
-  delete dsAthleteOverrides[blockId];
-  showToast('Override eliminado');
-  renderDsDayContent(dsAthleteBlocks[dsCurrentDay || todayDow] || [], dsCurrentDay || todayDow);
-}
+async function openDsOverride(blockId){return z50OpenOverride(blockId,dsCurrentAthlete?.id,'desktop')}
+async function deleteDsOverride(blockId){return openDsOverride(blockId)}
 
 function openDsCopyWeek(){
   const baseWeek = programWeeks[dsCurrentProg] || 1;
@@ -6651,98 +6583,11 @@ async function loadAthOverrides(athleteId){
   if(data) data.forEach(o => athleteOverrides[o.block_id] = o);
 }
 
-async function openOverrideEditor(blockId, e){
-  e.stopPropagation();
-  currentOverrideBlockId = blockId;
-
-  // Find block name
-  const allB = [...Object.values(allBlocks).flat(), ...Object.values(athWeekBlocks).flat()];
-  const b = allB.find(x=>x.id===blockId);
-  document.getElementById('override-title').textContent = 'Override: ' + (b?.name || 'Bloque');
-
-  // Set athlete ID
-  document.getElementById('override-athlete-id').value = currentAthId || '';
-
-  // Load existing override if any
-  const existing = athleteOverrides[blockId];
-  document.getElementById('override-block-id').value = blockId;
-  document.getElementById('override-content').value = existing?.content || '';
-  document.getElementById('override-coach-note').value = existing?.coach_note || '';
-  document.getElementById('override-meta').value = existing?.meta || '';
-  document.getElementById('override-base-movement').value = existing?.base_movement || '';
-  document.getElementById('override-percentage').value = existing?.percentage || '';
-  document.getElementById('override-msg').textContent = '';
-
-  const deleteBtn = document.getElementById('override-delete-btn');
-  deleteBtn.style.display = existing ? 'block' : 'none';
-
-  document.getElementById('override-editor').classList.add('open');
-}
-
-function closeOverrideEditor(){
-  document.getElementById('override-editor').classList.remove('open');
-}
-
-async function saveOverride(){
-  const blockId = document.getElementById('override-block-id').value;
-  const athleteId = document.getElementById('override-athlete-id').value || currentAthId;
-  const msg = document.getElementById('override-msg');
-
-  if(!blockId || !athleteId){ msg.textContent = 'Error: falta información'; msg.style.color='#ff4444'; return; }
-
-  const data = {
-    athlete_id: athleteId,
-    block_id: blockId,
-    content: document.getElementById('override-content').value.trim() || null,
-    coach_note: document.getElementById('override-coach-note').value.trim() || null,
-    meta: document.getElementById('override-meta').value.trim() || null,
-    base_movement: document.getElementById('override-base-movement').value || null,
-    percentage: parseInt(document.getElementById('override-percentage').value) || null,
-    updated_at: new Date().toISOString()
-  };
-
-  const {error} = await sb.from('block_overrides')
-    .upsert(data, {onConflict: 'athlete_id,block_id'});
-
-  if(error){ msg.textContent = 'Error: ' + error.message; msg.style.color='#ff4444'; return; }
-
-  athleteOverrides[blockId] = data;
-  // Update desktop overrides too
-  if(dsCurrentAthlete) dsAthleteOverrides[blockId] = data;
-  msg.textContent = '✓ Override guardado';
-  msg.style.color = 'var(--accent)';
-
-  setTimeout(()=>{
-    closeOverrideEditor();
-    if(isDesktop() && dsCurrentAthlete){
-      renderDsDayContent(dsAthleteBlocks[dsCurrentDay || todayDow] || [], dsCurrentDay || todayDow);
-    } else if(currentAthWeekProfile){
-      loadAthWeekBlocks(currentAthWeekProfile).then(()=>renderAthWeek(currentAthWeekProfile));
-    }
-  }, 1000);
-}
-
-async function deleteOverride(){
-  const blockId = document.getElementById('override-block-id').value;
-  const athleteId = document.getElementById('override-athlete-id').value || currentAthId;
-  if(!confirm('¿Eliminar el override? El atleta volverá a ver el programa maestro.')) return;
-
-  await sb.from('block_overrides')
-    .delete()
-    .eq('athlete_id', athleteId)
-    .eq('block_id', blockId);
-
-  delete athleteOverrides[blockId];
-  closeOverrideEditor();
-  showToast('Override eliminado');
-  if(currentAthWeekProfile){
-    await loadAthWeekBlocks(currentAthWeekProfile);
-    renderAthWeek(currentAthWeekProfile);
-  }
-}
 
 
+let z50AthletePageToken=0;
 async function renderDsAthletePage(a){
+  const token=++z50AthletePageToken;
   const panel = document.getElementById('ds-ath-panel');
   if(!panel) return;
 
@@ -6753,17 +6598,18 @@ async function renderDsAthletePage(a){
   // Load PRs
   const {data: prs} = await sb.from('prs').select('*').eq('athlete_id', a.id).order('category').order('name');
   const {data: ovs} = await sb.from('block_overrides').select('*').eq('athlete_id', a.id);
-  dsAthleteOverrides = {};
-  if(ovs) ovs.forEach(o => dsAthleteOverrides[o.block_id] = o);
+  const overrides = Object.fromEntries((ovs||[]).map(o=>[o.block_id,o]));
 
   // Load blocks
   const {data: blocks} = await sb.from('blocks').select('*')
-    .eq('program_slug', prog).eq('week_number', weekNum)
+    .eq('program_slug', prog).eq('week_number', weekNum).is('archived_at',null)
     .order('day_of_week').order('order_index');
+  if(token!==z50AthletePageToken||dsCurrentAthlete?.id!==a.id||dsCurrentTab!=='atletas')return;
+  dsAthleteOverrides=overrides;
   dsAthleteBlocks = {};
   if(blocks) blocks.forEach(b => {
-    if(!dsAthleteBlocks[b.day_of_week]) dsAthleteBlocks[b.day_of_week] = [];
-    dsAthleteBlocks[b.day_of_week].push(b);
+    const o=dsAthleteOverrides[b.id];const day=o?.hidden?b.day_of_week:(o?.day_of_week??b.day_of_week);
+    if(!dsAthleteBlocks[day]) dsAthleteBlocks[day]=[];dsAthleteBlocks[day].push(b);
   });
 
   const ini = a.initials || a.full_name?.substring(0,2).toUpperCase() || '??';
@@ -6783,7 +6629,7 @@ async function renderDsAthletePage(a){
       </div>
       <div style="flex:1">
         <div style="font-family:var(--font-d);font-size:20px;letter-spacing:0.08em">${a.full_name}</div>
-        <div style="font-family:var(--font-m);font-size:9px;color:var(--text3);text-transform:uppercase">${prog} · Sem ${weekNum} · ${ovCount} override${ovCount!==1?'s':''}</div>
+        <div style="font-family:var(--font-m);font-size:9px;color:var(--text3);text-transform:uppercase">${z50E(progLabelOf(prog))} · Sem ${weekNum} · ${ovCount} override${ovCount!==1?'s':''}</div>
       </div>
       ${za46IsDirector()?`<button class="za46-btn" onclick="za46OpenAthleteAdmin('${a.id}')">Gestionar</button>`:''}
       <button onclick="openChat('${a.id}','${a.full_name}','${a.avatar_url||''}','${ini}')" style="background:none;border:1px solid var(--border2);border-radius:2px;padding:6px 12px;font-family:var(--font-m);font-size:9px;color:var(--text2);cursor:pointer"><svg class="zen-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8A8.5 8.5 0 0 1 12.5 20a8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3h.5a8.48 8.48 0 0 1 8 8Z"/></svg> Chat</button>
@@ -6826,7 +6672,7 @@ async function renderDsAthletePage(a){
     </div>`;
 
   // Show today's blocks
-  selectDsAthDay(todayDow);
+  selectDsAthDay(dsCurrentDay??todayDow);
 }
 
 function exitDsAthletePage(){
@@ -6837,35 +6683,10 @@ function exitDsAthletePage(){
 }
 
 function selectDsAthDay(dow){
-  document.querySelectorAll('[data-dow]').forEach(el => {
-    el.classList.toggle('active', parseInt(el.dataset.dow) === dow);
-  });
-  const blocks = dsAthleteBlocks[dow] || [];
-  const container = document.getElementById('ds-ath-blocks');
-  if(!container) return;
-  if(!blocks.length){
-    container.innerHTML = '<div style="padding:40px;text-align:center;font-family:var(--font-m);font-size:10px;color:var(--text3)">Día de descanso</div>';
-    return;
-  }
-  container.innerHTML = blocks.map(b => {
-    const ov = dsAthleteOverrides[b.id];
-    const displayContent = ov?.content || b.content || '';
-    return `<div class="ds-block" style="${ov?'border-color:var(--accent);border-left-width:3px':''}; margin-bottom:10px">
-      <div class="ds-block-hdr" onclick="toggleDsBlock('${b.id}')">
-        <div class="ds-block-dot" style="background:${b.color}"></div>
-        <div style="flex:1">
-          <div class="ds-block-name">${b.name} ${ov?'<span style="font-size:8px;color:var(--accent)">★</span>':''}</div>
-          <div class="ds-block-meta">${ov?.meta||b.meta||''}</div>
-        </div>
-        <button class="ds-block-btn" onclick="event.stopPropagation();openDsOverride('${b.id}')" style="color:var(--accent);border-color:var(--accent)">${ov?'<svg class="zen-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/></svg>':'★'} Override</button>
-        ${ov?`<button class="ds-block-btn danger" onclick="event.stopPropagation();deleteDsOverride('${b.id}')">✕</button>`:''}
-      </div>
-      <div class="ds-block-body" id="dsbody-${b.id}">
-        <div class="ds-block-content" style="white-space:pre-wrap">${displayContent}</div>
-        ${ov?.coach_note||b.coach_note?`<div class="ds-coach-note">${ov?.coach_note||b.coach_note}</div>`:''}
-      </div>
-    </div>`;
-  }).join('');
+ dsCurrentDay=dow;const panel=document.getElementById('ds-ath-panel');
+ panel?.querySelectorAll('[data-dow]').forEach(el=>el.classList.toggle('active',Number(el.dataset.dow)===dow));
+ const host=document.getElementById('ds-ath-blocks');if(!host)return;
+ host.innerHTML=(dsAthleteBlocks[dow]||[]).map(b=>z50IndividualCard(b,dsAthleteOverrides[b.id],'desktop')).join('')||'<div class="z50-empty">Sin bloques asignados.</div>';
 }
 
 function openAddPrForAthlete(athId){
@@ -7684,100 +7505,7 @@ function closeCopyWeek(){
   document.getElementById('copy-week-editor').classList.remove('open');
 }
 
-async function executeCopyWeek(){
-  const athMode = window._copyWeekAthMode;
-  const prog = athMode ? athMode.prog : (currentProfile?.program || 'compete');
-  const baseWeek = athMode ? 0 : (programWeeks[prog] || 1);
-  const srcWeek = athMode ? athMode.srcWeek : Math.max(1, baseWeek + weekOffset);
-  const destWeek = parseInt(document.getElementById('copy-week-dest').value);
-  const destProg = document.getElementById('copy-week-prog').value;
-  const msg = document.getElementById('copy-week-msg');
-
-  if(!destWeek || destWeek < 1 || destWeek > 12){
-    msg.textContent = 'Elige una semana destino válida (1-12)';
-    msg.style.color = '#ff4444';
-    return;
-  }
-  if(destWeek === srcWeek && destProg === prog){
-    msg.textContent = 'La semana destino debe ser diferente a la origen';
-    msg.style.color = '#ff4444';
-    return;
-  }
-
-  msg.textContent = 'Copiando...';
-  msg.style.color = 'var(--text3)';
-
-  // Get source blocks
-  const {data: srcBlocks, error: srcError} = await sb.from('blocks')
-    .select('*')
-    .eq('program_slug', prog)
-    .eq('week_number', srcWeek);
-
-  if(srcError || !srcBlocks?.length){
-    msg.textContent = 'No hay bloques en la semana origen';
-    msg.style.color = '#ff4444';
-    return;
-  }
-
-  // Delete destination blocks
-  await sb.from('blocks')
-    .delete()
-    .eq('program_slug', destProg)
-    .eq('week_number', destWeek);
-
-  // Insert copied blocks
-  const newBlocks = srcBlocks.map(b => ({
-    program_slug: destProg,
-    day_of_week: b.day_of_week,
-    week_number: destWeek,
-    // La llave se recalcula con la semana destino. Si copias la misma
-    // semana a otro programa, la llave coincide y los dos bloques
-    // caen en el mismo leaderboard automáticamente.
-    leaderboard_key: b.leaderboard_key
-      ? lbKey(destWeek, b.day_of_week, b.name) : null,
-    order_index: b.order_index,
-    name: b.name,
-    meta: b.meta,
-    color: b.color,
-    content: b.content,
-    coach_note: b.coach_note,
-    score_type: b.score_type,
-    score_format: b.score_format,
-    sets_config: b.sets_config,   // sin esto, Olympus llega vacío al copiar
-    base_movement: b.base_movement,
-    percentage: b.percentage,
-    scaling_rx: b.scaling_rx,
-    scaling_sc: b.scaling_sc,
-    scaling_beg: b.scaling_beg,
-  }));
-
-  const {error: insertError} = await sb.from('blocks').insert(newBlocks);
-
-  if(insertError){
-    msg.textContent = 'Error: ' + insertError.message;
-    msg.style.color = '#ff4444';
-    return;
-  }
-
-  msg.textContent = `✓ Semana ${srcWeek} copiada a semana ${destWeek} de ${destProg.toUpperCase()}`;
-  msg.style.color = 'var(--accent)';
-
-  setTimeout(async ()=>{
-    window._copyWeekAthMode = null;
-    closeCopyWeek();
-    // Reload ath view if in ath mode, else main view
-    if(window._copyWeekAthMode === null && currentAthWeekProfile){
-      await loadAthWeekBlocks(currentAthWeekProfile);
-      renderAthWeek(currentAthWeekProfile);
-    } else if(destProg === prog){
-      await loadBlocks(prog, srcWeek);
-      initWeek();
-    }
-    showToast(`✓ Semana ${srcWeek} → Semana ${destWeek} copiada`);
-  }, 1500);
-}
-
-
+async function executeCopyWeek(){return z50SafeCopyWeek()}
 
 async function loadMyOverrides(){
   const {data} = await sb.from('block_overrides')
@@ -7809,94 +7537,10 @@ function toggleOvHidden(el){
   mv.style.pointerEvents = el.checked ? 'none' : 'auto';
 }
 
-async function openOverrideEditor(blockId, e){
-  e.stopPropagation();
-  const athId = currentAthId || currentAthWeekProfile?.id;
-  if(!athId){ showToast('Selecciona un atleta primero', true); return; }
-
-  document.getElementById('ov-block-id').value = blockId;
-  document.getElementById('ov-athlete-id').value = athId;
-  const prev = currentOverrides?.[blockId];
-  const hid = document.getElementById('ov-hidden');
-  if(hid){ hid.checked = !!prev?.hidden; toggleOvHidden(hid); }
-  const dsel = document.getElementById('ov-day');
-  if(dsel) dsel.value = (prev?.day_of_week === null || prev?.day_of_week === undefined)
-    ? '' : String(prev.day_of_week);
-
-  // Load existing override if any
-  const existing = currentOverrides[blockId];
-  document.getElementById('ov-content').value = existing?.content || '';
-  document.getElementById('ov-coach-note').value = existing?.coach_note || '';
-  document.getElementById('ov-meta').value = existing?.meta || '';
-  document.getElementById('ov-base-movement').value = existing?.base_movement || '';
-  document.getElementById('ov-percentage').value = existing?.percentage || '';
-  document.getElementById('ov-delete-btn').style.display = existing ? 'block' : 'none';
-
-  // Set title with athlete name
-  const ath = athletes.find(a => a.id === athId);
-  document.getElementById('override-editor-title').textContent = 'Personalizar para ' + (ath?.full_name?.split(' ')[0] || 'atleta');
-
-  document.getElementById('override-editor').classList.add('open');
-}
-
-function closeOverrideEditor(){
-  document.getElementById('override-editor').classList.remove('open');
-}
-
-async function saveOverride(){
-  const blockId = document.getElementById('ov-block-id').value;
-  const athleteId = document.getElementById('ov-athlete-id').value;
-  const content = document.getElementById('ov-content').value.trim();
-  const coachNote = document.getElementById('ov-coach-note').value.trim();
-  const meta = document.getElementById('ov-meta').value.trim();
-  const baseMovement = document.getElementById('ov-base-movement').value;
-  const percentage = parseInt(document.getElementById('ov-percentage').value) || null;
-  const hidden = document.getElementById('ov-hidden')?.checked || false;
-  const dayRaw = document.getElementById('ov-day')?.value ?? '';
-  const dayOverride = dayRaw === '' ? null : parseInt(dayRaw);
-
-  const data = {
-    athlete_id: athleteId,
-    block_id: blockId,
-    content: content || null,
-    coach_note: coachNote || null,
-    meta: meta || null,
-    base_movement: baseMovement || null,
-    percentage,
-    hidden,
-    day_of_week: dayOverride,
-    updated_at: new Date().toISOString()
-  };
-
-  const {error} = await sb.from('block_overrides')
-    .upsert(data, {onConflict: 'athlete_id,block_id'});
-
-  if(error){ showToast('Error: ' + error.message, true); return; }
-
-  currentOverrides[blockId] = data;
-  const ind = document.getElementById('override-indicator-' + blockId);
-  if(ind) ind.style.display = 'block';
-
-  closeOverrideEditor();
-  showToast('✓ Override guardado para este atleta');
-}
-
-async function deleteOverride(){
-  const blockId = document.getElementById('ov-block-id').value;
-  const athleteId = document.getElementById('ov-athlete-id').value;
-
-  await sb.from('block_overrides')
-    .delete()
-    .eq('athlete_id', athleteId)
-    .eq('block_id', blockId);
-
-  delete currentOverrides[blockId];
-  const ind = document.getElementById('override-indicator-' + blockId);
-  if(ind) ind.style.display = 'none';
-
-  closeOverrideEditor();
-  showToast('Override eliminado — usando programa maestro');
-}
+async function openOverrideEditor(blockId,e){e?.stopPropagation();return z50OpenOverride(blockId,currentAthWeekProfile?.id||currentAthId,'mobile')}
+function closeOverrideEditor(){if(z50OvBusy)return;z50OvToken++;z50OvScope=null;document.getElementById('override-editor').classList.remove('open')}
+async function saveOverride(){return z50SaveOverride(false)}
+async function deleteOverride(){return z50SaveOverride(true)}
 
 // ── COPY / PASTE / DELETE BLOCKS ─────────────────────
 function copyBlock(blockId, e){
@@ -7972,40 +7616,8 @@ async function pasteBlock(dow, prog){
   }
 }
 
-async function confirmDeleteBlock(blockId, blockName, e){
-  e.stopPropagation();
-  
-  // Show inline confirm instead of browser alert
-  const blk = document.getElementById('blk-' + blockId);
-  if(!blk) return;
-  
-  const existing = blk.querySelector('.delete-confirm');
-  if(existing){ existing.remove(); return; }
-  
-  const confirm = document.createElement('div');
-  confirm.className = 'delete-confirm';
-  confirm.style.cssText = 'margin-top:8px;padding:10px 12px;background:#1a0a0a;border:1px solid #ff4444;border-radius:2px;display:flex;align-items:center;justify-content:space-between;gap:8px';
-  confirm.innerHTML = `
-    <span style="font-family:var(--font-m);font-size:10px;color:#ff4444">¿Eliminar "${blockName}"?</span>
-    <div style="display:flex;gap:6px">
-      <button onclick="this.closest('.delete-confirm').remove()" style="background:none;border:1px solid var(--border2);border-radius:2px;padding:4px 10px;font-family:var(--font-m);font-size:9px;color:var(--text3);cursor:pointer">No</button>
-      <button onclick="executeDeleteBlock('${blockId}')" style="background:#ff4444;border:none;border-radius:2px;padding:4px 10px;font-family:var(--font-m);font-size:9px;color:#fff;cursor:pointer">Sí, eliminar</button>
-    </div>`;
-  blk.querySelector('.block-body').appendChild(confirm);
-}
-
-async function executeDeleteBlock(blockId){
-  const allB = [...Object.values(allBlocks).flat(), ...Object.values(athWeekBlocks).flat()];
-  const b = allB.find(x=>x.id===blockId);
-  const prog = b?.program_slug || currentProfile?.program || 'compete';
-  const weekNum = b?.week_number || currentWeekNumber || 1;
-  
-  await sb.from('blocks').delete().eq('id', blockId);
-  showToast('Bloque eliminado');
-  await loadBlocks(prog, weekNum);
-  initHome();
-  initWeek();
-}
+async function confirmDeleteBlock(blockId, blockName, e){e?.stopPropagation();return z50DeleteBlock(blockId)}
+async function executeDeleteBlock(blockId){return z50DeleteBlock(blockId)}
 
 // ── TOAST NOTIFICATION ────────────────────────────────
 function showToast(msg, isError){
@@ -9092,7 +8704,7 @@ async function renderAttributes(containerId, athleteId, name, mode = 'progress')
       const {current,previous}=data;
       const attrs=buildHubAttributes(current.axes);
       const status=current.covered===6?'6 EJES CON EVIDENCIA':current.covered?'PERFIL EN CONSTRUCCIÓN':'SIN EVIDENCIA OFICIAL';
-      el.innerHTML=renderAttrCard(attrs,athleteName,{order:HUB_ATTR_ORDER,ovr:current.ovr,subtitle:'RATED 3.0 · '+status+' · '+current.results+' resultados oficiales',sourceLabel:'Ponderación por recencia · 90 días'})+`<section class="rated-v40-details">
+      el.innerHTML=renderAttrCard(attrs,athleteName,{order:HUB_ATTR_ORDER,ovr:current.ovr,subtitle:'RATED 3.1 · '+status+' · '+current.results+' resultados oficiales',sourceLabel:'Ponderación por recencia · 90 días'})+`<section class="rated-v40-details">
         <div class="rated-v40-title">EVOLUCIÓN · 90 DÍAS</div><div class="rated-v40-compare"><div><small>ACTUAL</small><strong>${current.ovr??'—'}</strong></div><div><small>HACE 90 DÍAS</small><strong>${previous.ovr??'—'}</strong></div><div><small>CAMBIO</small><strong>${current.ovr==null||previous.ovr==null?'—':(current.ovr-previous.ovr>0?'+':'')+(current.ovr-previous.ovr)}</strong></div></div>
         <p>Solo resultados oficiales con protocolo, coach y director verificados. Un eje sin evidencia no equivale a cero.</p>
         ${uid===currentUser?.id?'<button class="zen-coach-action" onclick="zr30AthleteHistory()">Mis resultados RATED →</button>':''}
@@ -9146,14 +8758,14 @@ function zenCoachHome(){
   zenCoachProgram=null;zenCoachTab='athletes';
   document.getElementById('zen-coach-roster').style.display='none';
   const d=document.getElementById('zen-coach-dashboard');d.style.display='block';
-  d.innerHTML='<div class="zen-coach-title">PROGRAMAS</div>'+(za46IsDirector()?'<button class="za46-btn primary" style="width:100%;margin-bottom:16px" onclick="za46MobileAllRoster()">Todos los atletas · gestionar cuentas</button>':'')+'<div class="zen-coach-cards">'+PROGRAMS.map(p=>{
+  d.innerHTML=z50MobileCoachMenu()+'<div class="zen-coach-title">PROGRAMAS</div>'+(za46IsDirector()?'<button class="za46-btn primary" style="width:100%;margin-bottom:16px" onclick="za46MobileAllRoster()">Todos los atletas · gestionar cuentas</button>':'')+'<div class="zen-coach-cards">'+PROGRAMS.map(p=>{
     const count=athletes.filter(a=>a.program===p.slug).length;
     return '<button class="zen-coach-card" onclick="zenCoachOpenProgram(\''+p.slug+'\')" style="border-top:3px solid '+p.color+'"><strong>'+zenEsc(p.label)+'</strong><span>'+count+' atletas · Atletas y programación</span></button>';
   }).join('')+'</div>';
 }
 function zenCoachOpenProgram(slug){
   if(!PROGRAMS.some(p=>p.slug===slug))return;
-  zenCoachProgram=slug;zenCoachTab='athletes';zenCoachWeekOffset=0;
+  zenCoachProgram=slug;zenCoachTab='athletes';zenCoachWeekOffset=0;z50MobileDay=null;
   zenCoachRender();
 }
 function zenCoachRender(){
@@ -9170,21 +8782,9 @@ function zenCoachAthletesList(){
  const host=document.getElementById('zen-coach-tab-content');if(host)za46RosterDraw(host);
 }
 
-async function zenCoachProgramming(){
-  const d=document.getElementById('zen-coach-tab-content'),slug=zenCoachProgram;
-  const week=Math.max(1,(programWeeks[slug]||1)+zenCoachWeekOffset);
-  d.innerHTML='<p style="color:var(--text3);line-height:1.5">Los cambios realizados aquí modifican el programa maestro compartido por todos sus atletas. Las personalizaciones individuales se mantienen aparte.</p><div style="display:flex;align-items:center;gap:12px;margin:16px 0;flex-wrap:wrap"><button class="zen-coach-action" onclick="zenCoachChangeWeek(-1)">← Anterior</button><strong style="color:var(--text)">Semana '+week+'</strong><button class="zen-coach-action" onclick="zenCoachChangeWeek(1)">Siguiente →</button><button class="zen-coach-action" onclick="zenCoachChangeWeek(0)">Hoy</button></div><div id="zen-coach-program-blocks" style="color:var(--text3)">Cargando programación…</div>';
-  const {data,error}=await sb.from('blocks').select('*').eq('program_slug',slug).eq('week_number',week).order('day_of_week').order('order_index');
-  if(zenCoachProgram!==slug||zenCoachTab!=='program')return;
-  const target=document.getElementById('zen-coach-program-blocks');if(!target)return;
-  if(error){target.textContent='No se pudo cargar: '+error.message;return;}
-  const days=[['Lunes',1],['Martes',2],['Miércoles',3],['Jueves',4],['Viernes',5],['Sábado',6],['Domingo',0]];
-  target.innerHTML=days.map(([name,dow])=>{
-    const blocks=(data||[]).filter(b=>Number(b.day_of_week)===dow);
-    return '<section style="margin:16px 0 24px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="color:var(--text)">'+name+'</strong><button class="zen-coach-action primary" onclick="zenCoachNewBlock('+dow+')">+ Bloque</button></div>'+ (blocks.length?blocks.map(b=>'<div class="zen-coach-block"><strong>'+zenEsc(b.name)+'</strong><div style="color:var(--text3);font-size:12px">'+zenEsc(b.meta)+'</div><p>'+zenEsc(b.content)+'</p><button class="zen-coach-action" onclick="zenCoachEditBlock(\''+b.id+'\')">Editar programa maestro</button></div>').join(''):'<p style="color:var(--text3)">Sin bloques publicados.</p>')+'</section>';
-  }).join('');
-}
-function zenCoachChangeWeek(dir){zenCoachWeekOffset=dir===0?0:zenCoachWeekOffset+dir;zenCoachProgramming();}
+async function zenCoachProgramming(){return z50LoadMobileWeek()}
+
+function zenCoachChangeWeek(dir){zenCoachWeekOffset=dir===0?0:Math.max(1-(programWeeks[zenCoachProgram]||1),zenCoachWeekOffset+dir);zenCoachProgramming();}
 function zenCoachEditBlock(id){
   // Existing editor reads from allBlocks / athWeekBlocks; preload the selected master week.
   const slug=zenCoachProgram,week=Math.max(1,(programWeeks[slug]||1)+zenCoachWeekOffset);
@@ -9349,13 +8949,18 @@ async function zenCHRemoveCoach(id,email){
 // ZENITH 2.7 / Coach Workspace: separated from master programming.
 function zenCHEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function zenOpenCHWorkspace(){
- if(!zenCHStaffRole){alert('Sin acceso al workspace');return;}
- let o=document.getElementById('zen-ch-workspace');
- if(!o){o=document.createElement('div');o.id='zen-ch-workspace';o.style.cssText='position:fixed;inset:0;background:var(--bg);color:var(--text);z-index:9999;overflow-y:auto;overflow-x:hidden;padding:clamp(16px,3vw,32px);box-sizing:border-box';document.body.appendChild(o);}
- o.style.display='block';
- o.innerHTML=`<div style="max-width:980px;margin:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><div style="font-size:10px;color:var(--accent);letter-spacing:.15em">ZENITH / COMPETITION HUB</div><h2 style="font-size:24px;margin:8px 0">Coach Workspace</h2><div style="color:var(--text2);font-size:12px">${zenCHStaffRole==='director'?'DIRECTOR OPERATIVO':'COACH REVISOR'} · CrossFit / HYROX</div></div><button onclick="document.getElementById('zen-ch-workspace').style.display='none'" style="padding:12px;background:var(--bg2);color:var(--text);border:1px solid var(--border2)">✕ Cerrar</button></div><div id="zen-ch-content" style="margin-top:24px">Cargando...</div></div>`;
+ if(!zenCHStaffRole){showToast('Sin acceso al workspace');return}
+ const inline=isDesktop()&&currentProfile?.role==='coach';
+ if(inline&&dsCurrentTab!=='reviews')return switchDsTab('reviews');
+ const parent=inline?document.getElementById('ds-panel-reviews'):document.body;
+ let o=document.getElementById('zen-ch-workspace');if(!o){o=document.createElement('div');o.id='zen-ch-workspace'}
+ o.classList.toggle('z50-inline',inline);
+ o.style.cssText=inline?'display:block;position:static;':'position:fixed;inset:0;background:var(--bg);color:var(--text);z-index:9999;overflow-y:auto;overflow-x:hidden;padding:clamp(16px,3vw,32px);box-sizing:border-box;display:block';
+ if(o.parentElement!==parent)parent.appendChild(o);
+ o.innerHTML=`<div style="max-width:1380px;margin:auto"><div class="z50-header"><div><h1>Revisiones</h1><p>${zenCHStaffRole==='director'?'Director operativo':'Coach revisor'} · Competition Hub CrossFit / HYROX</p></div>${inline?'':'<button class="z50-action" onclick="z50CloseReviews()">Cerrar</button>'}</div><div id="zen-ch-content">Cargando…</div></div>`;
  await zenCHRefresh();
 }
+
 async function zenCHRefresh(){
  const host=document.getElementById('zen-ch-content');if(!host)return;
  const {data:rows,error}=await sb.from('ch_coach_activity').select('*').order('created_at',{ascending:false}).limit(150);
@@ -9616,6 +9221,8 @@ async function za46LoadActive(){
  return athletes;
 }
 function za46RefreshMounted(){
+ if(isDesktop()&&dsCurrentTab==='inicio')z50RenderOverview();
+ else if(!isDesktop()&&document.getElementById('z50-mobile-shell')&&z50MobileTab==='inicio')z50RenderOverview();
  for(const id of ['za46-ds-roster','za46-mobile-roster','zen-coach-tab-content']){
    const el=document.getElementById(id);if(el&&za46RosterState.has(el))za46RosterDraw(el);
  }
@@ -9679,9 +9286,290 @@ function za46SetMobileDetailAdmin(id){
 }
 function za46EnableResponsive(){
  const m=window.matchMedia('(min-width:768px)');
- if(m.addEventListener)m.addEventListener('change',()=>{if(!currentProfile)return;za46DecorateRole();if(m.matches&&currentProfile.role==='coach')initDesktop().catch(console.warn);});
+ if(m.addEventListener)m.addEventListener('change',()=>{if(!currentProfile)return;za46DecorateRole();const w=document.getElementById('zen-ch-workspace');if(w)w.style.display='none';if(m.matches){z50CloseMobile();if(currentProfile.role==='coach')initDesktop().catch(console.warn);} });
 }
 za46EnableResponsive();
+
+</script>
+<script id="zenith-5-0-command">
+// ZENITH 5.0 · all new analytics read-only; existing review/RATED engine remains authoritative.
+const Z50_DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+let z50Overview=null,z50OverviewToken=0,z50PerfToken=0,z50PerfProgram='',z50PerfAthlete='',z50WeekBlocks=[],z50WeekToken=0,z50MobileDay=null,z50MobileToken=0,z50Copied=null,z50MutationBusy=false,z50MobileTab='inicio';
+function z50E(x){return za46Esc(x)}
+function z50Id(x){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(x||''))?String(x):'';}
+function z50Number(x){return x==null?'—':Number(x).toLocaleString('es-MX',{maximumFractionDigits:1});}
+function z50Pct(n,d){return Number(d)>0?Math.round(Number(n)*100/Number(d)):null}
+function z50Date(v){const d=new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric',timeZone:'America/Mexico_City'})}
+function z50Weeks(){return Object.fromEntries(PROGRAMS.map(p=>[p.slug,Number.isInteger(Number(programWeeks[p.slug]))&&Number(programWeeks[p.slug])>0?Number(programWeeks[p.slug]):null]));}
+function z50Delta(v){return v==null?'—':(Number(v)>0?'+':'')+z50Number(v)}
+function z50Progress(v){return v==null?'':`<div class="z50-progress" role="progressbar" aria-valuenow="${Math.min(100,Math.max(0,Number(v)||0))}" aria-valuemin="0" aria-valuemax="100"><span style="width:${Math.min(100,Math.max(0,Number(v)||0))}%"></span></div>`}
+function z50Error(e){return '<div class="z50-error" role="alert">'+z50E(e?.message||e||'No se pudo cargar')+'</div>'}
+async function z50ReadOverview(){
+ if(!za46IsDirector())throw new Error('Acceso exclusivo del director');
+ const {data,error}=await sb.rpc('z50_overview',{p_weeks:z50Weeks()});
+ if(error)throw error;if(!data||!Array.isArray(data.athletes)||!Array.isArray(data.programs))throw new Error('Respuesta incompleta del servidor');
+ return data;
+}
+function z50Host(tab){return document.getElementById(isDesktop()?'ds-panel-'+tab:'z50-mobile-content')}
+function z50Metric(label,value,detail,action=''){
+ const content=`<span>${z50E(label)}</span><strong>${z50E(value)}</strong><small>${z50E(detail)}</small>`;
+ return action?`<button class="z50-metric" onclick="${action}">${content}</button>`:`<div class="z50-metric">${content}</div>`;
+}
+function z50Risk(rows){
+ return rows.map(a=>{const pct=z50Pct(a.completed,a.due),prev=z50Pct(a.previous_completed,a.previous_due);return {...a,pct,prev,delta:pct!=null&&prev!=null?pct-prev:null}})
+ .filter(a=>a.due>=2&&(a.pct<75||(a.delta!=null&&a.previous_due>=2&&a.delta<=-20)))
+ .sort((a,b)=>a.pct-b.pct||((a.delta??0)-(b.delta??0)));
+}
+function z50AthRow(a,action='z50OpenAthlete',extra=''){
+ const id=z50Id(a.id);if(!id)return '';
+ return `<div class="z50-list-row"><div><b>${z50E(a.full_name||'Atleta')}</b><small>${z50E(PROG_BY_SLUG[a.program]?.label||a.program||'Sin programa')}${extra}</small></div><button class="z50-action" onclick="${action}('${id}')">Abrir</button></div>`;
+}
+async function z50RenderOverview(host=z50Host('inicio')){
+ if(!host||!za46IsDirector())return;
+ const token=++z50OverviewToken;
+ host.innerHTML='<div class="z50-wrap"><div class="z50-header"><div><h1>Command Center</h1><p>Cargando datos del equipo…</p></div></div><div class="z50-empty" role="status">Consultando programación, cumplimiento y revisiones…</div></div>';
+ try{
+  const d=await z50ReadOverview();if(token!==z50OverviewToken||!host.isConnected||(!isDesktop()&&z50MobileTab!=='inicio'))return;
+  z50Overview=d;
+  const due=d.athletes.reduce((n,a)=>n+Number(a.due||0),0),done=d.athletes.reduce((n,a)=>n+Number(a.completed||0),0),rate=z50Pct(done,due);
+  const risks=z50Risk(d.athletes),pending=Number(d.pending_rated)+Number(d.approvals_rated)+Number(d.pending_videos)+Number(d.pending_video_approvals)+Number(d.pending_activities);
+  const active=d.programs.filter(p=>p.athletes>0),missing=active.filter(p=>p.wk==null||p.blocks===0||p.next_blocks===0||p.uncalibrated>0||p.placeholders>0);
+  host.innerHTML=`<div class="z50-wrap">
+   <div class="z50-header"><div><h1>Command Center</h1><p>${z50E(currentProfile?.full_name||'Director')} · ${z50E(z50Date(d.as_of))}</p></div><div class="z50-actions"><button class="z50-action" onclick="z50RenderOverview()">Actualizar</button><button class="z50-action primary" onclick="z50Show('performance')">Rendimiento</button></div></div>
+   <div class="z50-metrics">${z50Metric('Atletas activos',z50Number(d.active),z50Number(d.archived)+' archivados',"z50Show('atletas')")}${z50Metric('Cumplimiento al cierre de ayer',rate==null?'—':rate+'%',done+'/'+due+' bloques exigibles',"z50Show('cumplimiento')")}${z50Metric('RATED pendientes',z50Number(Number(d.pending_rated)+Number(d.approvals_rated)),d.pending_rated+' por verificar · '+d.approvals_rated+' por aprobar',"z50OpenReview('rated')")}${z50Metric('Videos y actividades',z50Number(Number(d.pending_videos)+Number(d.pending_video_approvals)+Number(d.pending_activities)),d.pending_videos+' videos nuevos',"z50OpenReview('all')")}</div>
+   <div class="z50-columns"><div>
+    <section class="z50-card"><h2>Programación</h2><div class="z50-list">${d.programs.map(p=>{
+     const slug=PROGRAMS.some(x=>x.slug===p.slug)?p.slug:'';if(!slug)return '';
+     const meta=progMeta(slug),problems=[];if(p.wk==null)problems.push('Semana no configurada');else{if(!p.blocks)problems.push('Semana actual sin bloques');if(!p.next_blocks)problems.push('Próxima semana sin bloques');if(p.placeholders)problems.push(p.placeholders+' bloques sin contenido');if(p.uncalibrated)problems.push(p.uncalibrated+' RATED sin contrato dual vigente')}
+     return `<div class="z50-list-row"><div><b><span class="z50-dot" style="background:${meta.color}"></span>${z50E(meta.label)}</b><small>${p.athletes} atletas · Semana ${z50E(p.wk??'—')} · ${p.blocks} bloques · Próx. ${p.next_blocks}</small>${problems.length&&p.athletes?'<small class="z50-tag warn" style="white-space:normal">'+z50E(problems.join(' · '))+'</small>':!problems.length?'<small class="z50-tag good">Programación disponible</small>':''}</div><button class="z50-action" onclick="z50OpenProgram('${slug}')">Ver</button></div>`
+    }).join('')}</div></section>
+    <section class="z50-card"><h2>Cumplimiento individual</h2><p class="z50-muted">Bloques realizados / exigibles hasta ayer. No incluye días futuros, bloques ocultos, descansos ni bloques excluidos.</p><div class="z50-list">${d.athletes.slice().sort((a,b)=>(z50Pct(a.completed,a.due)??101)-(z50Pct(b.completed,b.due)??101)).map(a=>{
+     const pct=z50Pct(a.completed,a.due);return `<div class="z50-list-row"><div><b>${z50E(a.full_name)}</b><small>${z50E(PROG_BY_SLUG[a.program]?.label||a.program||'Sin programa')} · ${a.completed}/${a.due} exigibles · ${a.completed_all}/${a.planned} semanales</small>${z50Progress(pct)}</div><span class="z50-tag ${pct==null?'':pct>=75?'good':'warn'}">${pct==null?'Sin exigibles':pct+'%'}</span><button class="z50-action" onclick="z50OpenAthlete('${z50Id(a.id)}')">Perfil</button></div>`
+    }).join('')||'<div class="z50-empty">Sin atletas activos.</div>'}</div></section>
+   </div><div>
+    <section class="z50-card"><h2>Atención prioritaria</h2><p class="z50-muted">Alertas orientativas: menos de 75% de cumplimiento o caída de 20 puntos frente a los mismos días de la semana anterior, con al menos dos bloques exigibles.</p><div class="z50-list">${risks.map(a=>z50AthRow(a,'z50OpenAthlete',' · '+a.pct+'%'+(a.delta!=null?' · Δ '+z50Delta(a.delta)+' pp':''))).join('')||'<div class="z50-empty">Sin alertas con los criterios actuales.</div>'}</div></section>
+    <section class="z50-card"><h2>Centro de revisiones</h2><div class="z50-list">
+      ${[['RATED por verificar',d.pending_rated,'rated'],['RATED por aprobar',d.approvals_rated,'approve'],['Videos nuevos',d.pending_videos,'videos'],['Videos por aprobar',d.pending_video_approvals,'videoapprove'],['Actividades por aprobar',d.pending_activities,'activities']].map(([label,n,key])=>`<div class="z50-list-row"><div><b>${label}</b></div><span class="z50-tag ${n?'warn':''}">${z50Number(n)}</span><button class="z50-action" onclick="z50OpenReview('${key}')">Abrir</button></div>`).join('')}
+    </div></section>
+    <section class="z50-card"><h2>Acciones rápidas</h2><div class="z50-actions"><button class="z50-action" onclick="z50Show('atletas')">Atletas</button><button class="z50-action" onclick="openAddAthlete()">Nuevo atleta</button><button class="z50-action" onclick="zr31OpenDivisions()">Divisiones RATED</button><button class="z50-action" onclick="z50Show('performance')">Analizar rendimiento</button></div></section>
+   </div></div>
+  </div>`;
+ }catch(e){if(token===z50OverviewToken&&host.isConnected&& (isDesktop()||z50MobileTab==='inicio'))host.innerHTML='<div class="z50-wrap"><h1>Command Center</h1>'+z50Error(e)+'<button class="z50-action" onclick="z50RenderOverview()">Reintentar</button></div>';}
+}
+
+function z50EligibleAthletes(data){return (data?.athletes||[]).filter(a=>!z50PerfProgram||a.program===z50PerfProgram)}
+async function z50RenderPerformance(host=z50Host('performance')){
+ if(!host||!za46IsDirector())return;
+ const token=++z50PerfToken;
+ host.innerHTML='<div class="z50-wrap"><div class="z50-header"><h1>Performance Intelligence</h1></div><div class="z50-empty">Cargando atletas…</div></div>';
+ try{
+  const d=await z50ReadOverview();if(token!==z50PerfToken||!host.isConnected||(!isDesktop()&&z50MobileTab!=='performance'))return;z50Overview=d;
+  const rows=z50EligibleAthletes(d);if(!rows.some(a=>a.id===z50PerfAthlete))z50PerfAthlete=rows[0]?.id||'';
+  host.innerHTML=`<div class="z50-wrap"><div class="z50-header"><div><h1>Performance Intelligence</h1><p>Resultados oficiales, evolución y cumplimiento individual.</p></div><button class="z50-action" onclick="z50RenderPerformance()">Actualizar</button></div>
+  <div class="z50-perf-picker"><select class="z50-select" aria-label="Programa" onchange="z50PerfProgram=this.value;z50PerfAthlete='';z50RenderPerformance()"><option value="">Todos los programas</option>${PROGRAMS.map(p=>`<option value="${p.slug}" ${z50PerfProgram===p.slug?'selected':''}>${z50E(p.label)}</option>`).join('')}</select><select class="z50-select" aria-label="Atleta" onchange="z50PerfAthlete=this.value;z50LoadPerformance()">${rows.map(a=>`<option value="${z50Id(a.id)}" ${a.id===z50PerfAthlete?'selected':''}>${z50E(a.full_name)}</option>`).join('')||'<option value="">Sin atletas</option>'}</select></div><div id="z50-perf-detail"></div></div>`;
+  await z50LoadPerformance();
+ }catch(e){if(token===z50PerfToken&&host.isConnected&&(isDesktop()||z50MobileTab==='performance'))host.innerHTML='<div class="z50-wrap"><h1>Performance Intelligence</h1>'+z50Error(e)+'<button class="z50-action" onclick="z50RenderPerformance()">Reintentar</button></div>'}
+}
+async function z50LoadPerformance(){
+ const host=z50Host('performance')?.querySelector('#z50-perf-detail'),id=z50Id(z50PerfAthlete);if(!host)return;
+ if(!id){host.innerHTML='<div class="z50-empty">No hay atletas en esta selección.</div>';return}
+ const token=++z50PerfToken,a=z50Overview?.athletes?.find(x=>x.id===id);
+ host.innerHTML='<div class="z50-empty">Consultando rendimiento oficial…</div>';
+ try{
+  const {data,error}=await sb.rpc('z50_performance',{p_athlete_id:id});if(token!==z50PerfToken||!host.isConnected||id!==z50PerfAthlete)return;if(error)throw error;if(!data)throw new Error('Respuesta vacía');
+  const pct=z50Pct(a?.completed,a?.due),prev=z50Pct(a?.previous_completed,a?.previous_due);
+  const header=`<section class="z50-card"><div class="z50-list-row"><div><h2 style="margin-bottom:4px">${z50E(a?.full_name||'Atleta')}</h2><small>${z50E(PROG_BY_SLUG[a?.program]?.label||a?.program||'')}</small></div><button class="z50-action" onclick="z50OpenAthlete('${id}')">Ver perfil</button></div><div class="z50-metrics" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0 0">${z50Metric('Cumplimiento al cierre de ayer',pct==null?'—':pct+'%',(a?.completed??0)+'/'+(a?.due??0)+' exigibles')}${z50Metric('Cambio semanal',pct==null||prev==null?'—':z50Delta(pct-prev)+' pp',prev==null?'Sin referencia comparable':'Semana anterior: '+prev+'% en mismos días')}</div></section>`;
+  if(!data.supported){host.innerHTML=header+'<div class="z50-empty">Este programa utiliza sus métricas propias. Consulta PRs, registros de series o composición corporal desde el perfil; no se genera un RATED ficticio.</div>';return}
+  const cur=data.profile?.current||{},old=data.profile?.previous||{},axes=cur.axes||{};
+  const evidenced=HUB_ATTR_ORDER.filter(k=>axes[k]!=null&&Number.isFinite(Number(axes[k]))).sort((x,y)=>Number(axes[x])-Number(axes[y]));
+  const missing=HUB_ATTR_ORDER.filter(k=>!evidenced.includes(k));
+  const weakest=evidenced.slice(0,2),suggest={gym:'Práctica técnica y densidad de gimnasia.',eng:'Base aeróbica y control de ritmos.',bbl:'Técnica y ciclaje de barra con calidad.',str:'Fuerza-resistencia con progresión controlada.',spd:'Intervalos cortos de velocidad con recuperación suficiente.',cap:'Capacidad de trabajo y estrategia de esfuerzos mixtos.'};
+  const retests=Array.isArray(data.retests)?data.retests:[];
+  host.innerHTML=header+`<div class="z50-metrics">${z50Metric('OVR oficial',cur.ovr??'—',cur.covered===6?'Seis ejes con evidencia':'Datos parciales')}${z50Metric('Evidencias',cur.results??0,(cur.covered??0)+'/6 ejes cubiertos')}${z50Metric('OVR hace 90 días',old.ovr??'—','Mismo motor RATED')}${z50Metric('Cambio OVR',cur.ovr==null||old.ovr==null?'—':z50Delta(cur.ovr-old.ovr),'Puntos de rating')}</div>
+   <div class="z50-columns"><section class="z50-card"><h2>Perfil de capacidades</h2>${HUB_ATTR_ORDER.map(k=>`<div class="z50-axis"><span>${z50E(HUB_ATTR_META[k].label)}</span><div>${axes[k]==null?'<span class="z50-muted">Sin evidencia</span>':z50Progress(axes[k])}</div><strong style="text-align:right">${axes[k]??'—'}</strong></div>`).join('')}<p class="z50-muted">Datos del motor oficial con ponderación por recencia de 90 días. Un eje sin evidencia no es cero.</p></section>
+   <section class="z50-card"><h2>Prioridades sugeridas</h2>${weakest.length?weakest.map(k=>`<div class="z50-list-row"><div><b>${HUB_ATTR_META[k].label} · ${axes[k]}/100</b><small>${suggest[k]}</small></div></div>`).join(''):'<div class="z50-empty">Todavía no hay resultados oficiales para identificar fortalezas y debilidades.</div>'}${missing.length?'<p class="z50-muted"><strong>Falta evidencia:</strong> '+missing.map(k=>HUB_ATTR_META[k].label).join(', ')+'. Prioriza obtener benchmarks comparables antes de concluir.</p>':''}<p class="z50-muted">Sugerencias orientativas para el director, no cambios automáticos de programación.</p></section></div>
+   <section class="z50-card"><h2>Retests comparables</h2><p class="z50-muted">Últimos dos resultados oficiales por benchmark y contrato idéntico. Positivo = mejora; en tiempo, reducir segundos es mejorar.</p>${retests.map(r=>{
+    const v=r.improvement_pct,n=v==null?'Sin %':Math.abs(Number(v))<2?'Cambio menor a 2%':Number(v)>0?'Mejora':'Retroceso';const cls=v==null?'':Math.abs(Number(v))<2?'':Number(v)>0?'good':'warn';
+    return `<div class="z50-list-row"><div><b>${z50E(r.block_name||r.test_key)}</b><small>${z50E(z50Date(r.previous_date))}: ${z50Number(r.previous_value)} ${z50E(r.unit)} → ${z50E(z50Date(r.received_at))}: ${z50Number(r.numeric_value)} ${z50E(r.unit)}</small><small>Rating: ${z50Number(r.previous_rating)} → ${z50Number(r.performance_score)}</small></div><div style="flex:0 0 auto;text-align:right"><span class="z50-tag ${cls}">${z50E(n)}</span><small>${v==null?'—':z50Delta(v)+'%'}</small></div></div>`
+   }).join('')||'<div class="z50-empty">Aún no hay dos intentos oficiales con el mismo protocolo y calibración. Los resultados antiguos o distintos no se comparan automáticamente.</div>'}</section>`;
+ }catch(e){if(token===z50PerfToken&&host.isConnected)host.innerHTML=z50Error(e)+'<button class="z50-action" onclick="z50LoadPerformance()">Reintentar</button>'}
+}
+
+function z50CloseMobile(){document.getElementById('z50-mobile-shell')?.remove();z50OverviewToken++;z50PerfToken++}
+function z50Mobile(tab='inicio'){
+ if(!za46IsDirector())return;
+ let shell=document.getElementById('z50-mobile-shell');if(!shell){shell=document.createElement('div');shell.id='z50-mobile-shell';shell.className='z50-mob-shell';document.body.appendChild(shell)}
+ z50MobileTab=tab;
+ shell.innerHTML=`<div class="z50-mob-top"><strong>ZENITH · Director</strong><button class="z50-action" onclick="z50CloseMobile()">Cerrar</button></div><div class="z50-mob-nav"><button class="z50-action ${tab==='inicio'?'active':''}" onclick="z50Mobile('inicio')">Inicio</button><button class="z50-action ${tab==='performance'?'active':''}" onclick="z50Mobile('performance')">Rendimiento</button><button class="z50-action" onclick="z50Show('atletas')">Atletas</button><button class="z50-action" onclick="z50OpenReview('all')">Revisiones</button></div><div id="z50-mobile-content"></div>`;
+ if(tab==='performance')z50RenderPerformance(document.getElementById('z50-mobile-content'));else z50RenderOverview(document.getElementById('z50-mobile-content'));
+}
+async function z50Show(tab){
+ if(!za46IsDirector())return;
+ if(isDesktop()){z50CloseMobile();if(tab==='atletas'){dsCurrentAthlete=null;try{await za46LoadActive()}catch(e){showToast(e.message)}}switchDsTab(tab);return}
+ if(tab==='inicio'||tab==='performance'){z50Mobile(tab);return}
+ z50CloseMobile();
+ if(tab==='atletas'){await za46OpenRoster();return}
+ if(tab==='cumplimiento'){await openMobileCompliance();return}
+}
+async function z50OpenAthlete(id){
+ if(!za46IsDirector()||!z50Id(id))return;
+ try{await za46LoadActive()}catch(e){showToast(e.message);return}
+ if(!athletes.some(a=>a.id===id)){showToast('Atleta no disponible');return}
+ if(isDesktop()){z50CloseMobile();dsWeekOffset=0;await selectDsAthlete(id)}
+ else{z50CloseMobile();await openCoach();await openAthDetail(id)}
+}
+async function z50OpenProgram(slug){
+ if(!za46IsDirector()||!PROGRAMS.some(p=>p.slug===slug))return;
+ if(isDesktop()){await setDsProg(slug);return}
+ z50CloseMobile();await openCoach();zenCoachOpenProgram(slug);zenCoachSwitch('program')
+}
+async function z50OpenReview(key='all'){
+ if(!zenCHStaffRole)return;
+ z50CloseMobile();
+ // Preserve the legacy reviewer workspace endpoint and role gate.
+ if(key==='videos'||key==='videoapprove'){await zenOpenTech();return}
+ await zenOpenCHWorkspace();
+ if(key==='rated'||key==='approve'){await zr30Switch('zr30-workspace-panel',key==='approve'?'AWAITING_DIRECTOR':'PENDING');document.getElementById('zr30-workspace-panel')?.scrollIntoView({block:'start',behavior:'smooth'})}
+ if(key==='activities'){zenCHFilterHistory('pending');document.getElementById('ch-history-list')?.scrollIntoView({block:'start',behavior:'smooth'})}
+}
+function z50MobileCoachMenu(){return za46IsDirector()?'<div class="z50-coach-menu"><button class="z50-action primary" onclick="z50Mobile(\'inicio\')">Command Center</button><button class="z50-action" onclick="z50Mobile(\'performance\')">Rendimiento</button><button class="z50-action" onclick="za46MobileAllRoster()">Atletas</button><button class="z50-action" onclick="z50OpenReview(\'all\')">Revisiones</button></div>':''}
+
+function z50BlockCard(b,canEdit,scope='desktop'){
+ const id=z50Id(b.id),safeColor=/^#[0-9a-f]{3,8}$/i.test(b.color||'')?b.color:'var(--accent)';
+ const sc=parseSetsConfig(b),content=b.content||'Sin contenido';
+ return `<article class="z50-block"><div class="z50-block-head"><span class="z50-dot" style="background:${safeColor};margin-top:7px"></span><div><h3>${z50E(b.name||'Bloque')}</h3><p>${z50E(b.meta||'')}${b.is_rated?' · RATED':''}</p></div>${b.is_rated?'<span class="z50-tag warn">RATED</span>':''}</div><div class="z50-block-body">${z50E(content)}${Array.isArray(sc)&&sc.length?'\n\n'+sc.map(x=>z50E(x.name)+' · '+z50E(x.sets)+' × '+z50E(x.reps)+(x.rest?' · descanso '+z50E(x.rest):'')).join('\n'):''}</div>${b.coach_note?'<div class="z50-block-note">'+z50E(b.coach_note)+'</div>':''}${canEdit&&id?`<div class="z50-block-foot"><button class="z50-action" onclick="z50EditBlock('${id}')">Editar</button><button class="z50-action" ${b.is_rated?'disabled title="RATED requiere contrato nuevo"':''} onclick="z50CopyBlock('${id}','${scope}')">Copiar</button><button class="z50-action z50-delete" ${b.is_rated?'disabled title="RATED protegido"':''} onclick="z50DeleteBlock('${id}')">Eliminar</button></div>`:''}</article>`
+}
+async function z50EditBlock(id){if(!za46IsDirector()||!z50Id(id))return;await openBlockEditorDs(id)}
+async function z50CopyBlock(id,scope){
+ if(!za46IsDirector()||!z50Id(id))return;
+ const {data,error}=await sb.from('blocks').select('*').eq('id',id).maybeSingle();
+ if(error||!data){showToast(error?.message||'Bloque no disponible');return}
+ if(data.is_rated||data.archived_at){showToast('No se copia un bloque RATED o archivado.');return}
+ z50Copied=data;showToast('Bloque copiado. Elige día o semana destino.');
+ if(scope==='mobile')z50RenderMobileDay();else if(dsCurrentTab==='programa')z50RenderDesktopDay();
+}
+async function z50PasteBlock(dow,prog,week){
+ if(!za46IsDirector()||!z50Copied||z50MutationBusy||!PROGRAMS.some(p=>p.slug===prog)||!Number.isInteger(week)||week<1||!Z50_DAYS[dow])return;
+ if(!confirm('¿Pegar '+z50Copied.name+' en '+progLabelOf(prog)+' · semana '+week+' · '+Z50_DAYS[dow]+'?'))return;
+ z50MutationBusy=true;
+ try{
+  const source=z50Copied,{data:last,error:loadError}=await sb.from('blocks').select('order_index').eq('program_slug',prog).eq('week_number',week).eq('day_of_week',dow).order('order_index',{ascending:false}).limit(1);
+  if(loadError)throw loadError;
+  const fields=['name','meta','color','content','coach_note','score_type','score_format','sets_config','base_movement','percentage','exercise_id','youtube_url','scaling_rx','scaling_sc','scaling_beg','pcts','counts_for_compliance'];
+  const b=Object.fromEntries(fields.map(k=>[k,source[k]]));Object.assign(b,{program_slug:prog,week_number:week,day_of_week:dow,order_index:(last?.[0]?.order_index??-1)+1,is_rated:false});
+  const {data,error}=await sb.from('blocks').insert(b).select('id').single();if(error||!data?.id)throw error||new Error('El servidor no confirmó la copia');
+  z50Copied=null;showToast('Bloque copiado al destino');await z50RefreshProgramming();
+ }catch(e){showToast(e.message||'No se pudo copiar',true)}finally{z50MutationBusy=false}
+}
+async function z50DeleteBlock(id){
+ if(!za46IsDirector()||!z50Id(id)||z50MutationBusy)return;
+ if(!confirm('¿Eliminar este bloque? Solamente se eliminará si no es RATED y no tiene historial.'))return;
+ z50MutationBusy=true;try{
+  const {data,error}=await sb.rpc('z50_delete_empty_block',{p_block_id:id});
+  if(error)throw error;if(data?.status!=='deleted'||data.id!==id)throw new Error('El servidor no confirmó la eliminación');
+  closeBlockEditor();showToast('Bloque eliminado');await z50RefreshProgramming();
+ }catch(e){showToast(e.message||'No se pudo eliminar',true)}finally{z50MutationBusy=false}
+}
+async function z50RefreshProgramming(){
+ if(isDesktop()&&dsCurrentTab==='programa')await loadDsWeek();
+ else if(zenCoachProgram&&zenCoachTab==='program'&&document.getElementById('zen-coach-tab-content'))await zenCoachProgramming();
+ else{await loadBlocks(currentProfile.program,programWeeks[currentProfile.program]||1);initHome();initWeek()}
+}
+function z50DayMarkup(blocks,dow,prog,week,scope){
+ return `<div class="z50-program-toolbar"><div><strong>${Z50_DAYS[dow]}</strong><span class="z50-muted"> · ${blocks.length} bloques</span></div><div class="z50-actions">${za46IsDirector()?`<button class="z50-action primary" onclick="openNewBlock(${dow},'${prog}',${week})">+ Bloque</button>${z50Copied?`<button class="z50-action" onclick="z50PasteBlock(${dow},'${prog}',${week})">Pegar ${z50E(z50Copied.name)}</button><button class="z50-action" onclick="z50Copied=null;${scope==='desktop'?'z50RenderDesktopDay()':'z50RenderMobileDay()'}">Cancelar copia</button>`:''}`:''}</div></div><div class="z50-program-grid">${blocks.map(b=>z50BlockCard(b,za46IsDirector(),scope)).join('')||'<div class="z50-empty">No hay bloques programados para este día.</div>'}</div>`
+}
+function z50RenderDesktopDay(){
+ const main=document.getElementById('ds-content');if(!main||dsCurrentTab!=='programa')return;
+ const dow=dsCurrentDay??todayDow,week=Math.max(1,(programWeeks[dsCurrentProg]||1)+dsWeekOffset);
+ main.innerHTML=z50DayMarkup(z50WeekBlocks.filter(b=>Number(b.day_of_week)===dow),dow,dsCurrentProg,week,'desktop');
+ const days=document.getElementById('ds-days');if(days)days.querySelectorAll('[data-dow]').forEach(b=>b.classList.toggle('active',Number(b.dataset.dow)===dow));
+}
+async function z50LoadDesktopWeek(){
+ const prog=dsCurrentProg,offset=dsWeekOffset,week=Math.max(1,(programWeeks[prog]||1)+offset),token=++z50WeekToken;
+ const main=document.getElementById('ds-content');if(!main)return;
+ document.getElementById('ds-week-label').textContent='Semana '+week+(offset===0?' · actual':'');renderDsWeekPicker(week);
+ document.getElementById('za46-ds-title').textContent=progLabelOf(prog);
+ document.getElementById('za46-ds-subtitle').textContent='Semana '+week+' · '+getMainWeekDates(offset);
+ main.innerHTML='<div class="z50-empty">Cargando programación…</div>';z50WeekBlocks=[];
+ const {data,error}=await sb.from('blocks').select('*').eq('program_slug',prog).eq('week_number',week).is('archived_at',null).order('day_of_week').order('order_index');
+ if(token!==z50WeekToken||prog!==dsCurrentProg||offset!==dsWeekOffset||dsCurrentTab!=='programa')return;
+ if(error){main.innerHTML=z50Error(error)+'<button class="z50-action" onclick="loadDsWeek()">Reintentar</button>';return}
+ z50WeekBlocks=data||[];
+ if(dsCurrentDay==null)dsCurrentDay=new Date(zenithLocalToday()+'T12:00:00Z').getUTCDay();
+ document.getElementById('ds-days').innerHTML=DS_DAY_ORDER.map(d=>`<button class="ds-day-item ${d===dsCurrentDay?'active':''}" data-dow="${d}" onclick="selectDsDay(${d})" title="${Z50_DAYS[d]}">${DS_DAYS[d]}<span class="ds-day-dot ${z50WeekBlocks.some(b=>Number(b.day_of_week)===d)?'active':''}"></span></button>`).join('');
+ z50RenderDesktopDay();
+}
+let z50MobileBlocks=[];
+async function z50LoadMobileWeek(){
+ const host=document.getElementById('zen-coach-tab-content'),prog=zenCoachProgram;if(!host||!prog)return;
+ const week=Math.max(1,(programWeeks[prog]||1)+zenCoachWeekOffset),token=++z50MobileToken;
+ if(z50MobileDay==null)z50MobileDay=new Date(zenithLocalToday()+'T12:00:00Z').getUTCDay();
+ host.innerHTML=`<div class="z50-program-toolbar"><div><strong>Semana ${week}</strong><p class="z50-muted">${z50E(getMainWeekDates(zenCoachWeekOffset))}</p></div><div class="z50-actions"><button class="z50-action" onclick="zenCoachChangeWeek(-1)" aria-label="Semana anterior">←</button><button class="z50-action" onclick="zenCoachChangeWeek(0)">Actual</button><button class="z50-action" onclick="zenCoachChangeWeek(1)" aria-label="Semana siguiente">→</button></div></div><div class="z50-week-days z50-mobile-day" id="z50-mob-days"></div><div id="z50-mob-blocks" class="z50-empty">Cargando…</div>`;
+ const {data,error}=await sb.from('blocks').select('*').eq('program_slug',prog).eq('week_number',week).is('archived_at',null).order('day_of_week').order('order_index');
+ if(token!==z50MobileToken||!host.isConnected||zenCoachProgram!==prog||zenCoachTab!=='program'||week!==Math.max(1,(programWeeks[prog]||1)+zenCoachWeekOffset))return;
+ if(error){document.getElementById('z50-mob-blocks').innerHTML=z50Error(error);return}
+ z50MobileBlocks=data||[];z50RenderMobileDay();
+}
+function z50RenderMobileDay(){
+ const days=document.getElementById('z50-mob-days'),host=document.getElementById('z50-mob-blocks');if(!days||!host||zenCoachTab!=='program')return;
+ days.innerHTML=DS_DAY_ORDER.map(d=>`<button class="z50-action ${d===z50MobileDay?'active':''}" onclick="z50MobileDay=${d};z50RenderMobileDay()">${DS_DAYS[d]}<small style="font-size:10px">${z50MobileBlocks.filter(b=>Number(b.day_of_week)===d).length}</small></button>`).join('');
+ host.className='';host.innerHTML=z50DayMarkup(z50MobileBlocks.filter(b=>Number(b.day_of_week)===z50MobileDay),z50MobileDay,zenCoachProgram,Math.max(1,(programWeeks[zenCoachProgram]||1)+zenCoachWeekOffset),'mobile');
+}
+async function z50SafeCopyWeek(){
+ if(!za46IsDirector()||z50MutationBusy)return;
+ const origin=window._copyWeekAthMode,prog=origin?.prog||currentProfile.program||'compete',week=origin?.srcWeek||Math.max(1,(programWeeks[prog]||1)+weekOffset);
+ const dest=Number(document.getElementById('copy-week-dest').value),destProg=document.getElementById('copy-week-prog').value,msg=document.getElementById('copy-week-msg');
+ if(!Number.isInteger(dest)||dest<1||dest>10000){msg.textContent='Elige una semana válida.';return}
+ if(!confirm('Copiar bloques ordinarios a una semana vacía. Los RATED no se copian y nunca se sobrescribe una semana existente. ¿Continuar?'))return;
+ z50MutationBusy=true;msg.textContent='Copiando…';
+ try{const {data,error}=await sb.rpc('z50_copy_week',{p_source_program:prog,p_source_week:week,p_dest_program:destProg,p_dest_week:dest});if(error)throw error;if(data?.status!=='copied')throw new Error('El servidor no confirmó la copia');
+ msg.textContent=data.copied+' bloques copiados · '+data.skipped_rated+' RATED omitidos';showToast(msg.textContent);window._copyWeekAthMode=null;closeCopyWeek();await z50RefreshProgramming()
+ }catch(e){msg.textContent=e.message||'No se pudo copiar';msg.style.color='var(--z50-warn)'}finally{z50MutationBusy=false}
+}
+function z50CloseReviews(){const w=document.getElementById('zen-ch-workspace');if(w)w.style.display='none'}
+let z50OvToken=0,z50OvScope=null,z50OvBusy=false;
+async function z50OpenOverride(blockId,athleteId,scope){
+ if(!za46IsDirector()||!z50Id(blockId)||!z50Id(athleteId))return;
+ const a=athletes.find(x=>x.id===athleteId);if(!a)return;
+ const token=++z50OvToken;
+ try{
+  const [block,ov]=await Promise.all([sb.from('blocks').select('id,name,program_slug').eq('id',blockId).maybeSingle(),sb.from('block_overrides').select('*').eq('athlete_id',athleteId).eq('block_id',blockId).maybeSingle()]);
+  if(token!==z50OvToken)return;if(block.error||ov.error)throw block.error||ov.error;if(!block.data||block.data.program_slug!==a.program)throw new Error('El bloque no pertenece al programa del atleta');
+  const e=ov.data||{},get=k=>document.getElementById('ov-'+k);
+  get('block-id').value=blockId;get('athlete-id').value=athleteId;
+  get('hidden').checked=!!e.hidden;toggleOvHidden(get('hidden'));get('day').value=e.day_of_week==null?'':String(e.day_of_week);
+  ['content','coach-note','meta','base-movement','percentage'].forEach(k=>get(k).value=e[k.replaceAll('-','_')]??'');
+  get('delete-btn').style.display=ov.data?'block':'none';
+  document.getElementById('override-editor-title').textContent='Personalizar · '+a.full_name+' · '+block.data.name;
+  z50OvScope=scope;document.getElementById('override-editor').classList.add('open');
+ }catch(e){showToast(e.message||'No se pudo abrir la personalización',true)}
+}
+async function z50AfterOverride(athleteId,scope){
+ if(scope==='desktop'&&dsCurrentAthlete?.id===athleteId&&dsCurrentTab==='atletas')await renderDsAthletePage(dsCurrentAthlete);
+ else if(scope==='mobile'&&currentAthWeekProfile?.id===athleteId){await loadAthWeekBlocks(currentAthWeekProfile);renderAthWeek(currentAthWeekProfile)}
+}
+async function z50SaveOverride(remove=false){
+ if(!za46IsDirector()||z50OvBusy)return;
+ const get=k=>document.getElementById('ov-'+k),athlete=get('athlete-id').value,block=get('block-id').value,scope=z50OvScope;
+ if(!z50Id(athlete)||!z50Id(block)||!scope)return;
+ if(remove&&!confirm('¿Eliminar la personalización de este atleta? Volverá al programa maestro.'))return;
+ z50OvBusy=true;
+ try{
+  let result;
+  if(remove)result=await sb.from('block_overrides').delete().eq('athlete_id',athlete).eq('block_id',block).select('athlete_id,block_id').maybeSingle();
+  else{
+   const data={athlete_id:athlete,block_id:block,content:get('content').value.trim()||null,coach_note:get('coach-note').value.trim()||null,meta:get('meta').value.trim()||null,base_movement:get('base-movement').value||null,percentage:Number(get('percentage').value)||null,hidden:get('hidden').checked,day_of_week:get('day').value===''?null:Number(get('day').value),updated_at:new Date().toISOString()};
+   result=await sb.from('block_overrides').upsert(data,{onConflict:'athlete_id,block_id'}).select('athlete_id,block_id').single();
+  }
+  if(result.error)throw result.error;if(result.data?.athlete_id!==athlete||result.data?.block_id!==block)throw new Error('El servidor no confirmó el cambio');
+  document.getElementById('override-editor').classList.remove('open');z50OvScope=null;showToast(remove?'Personalización eliminada':'Personalización guardada');await z50AfterOverride(athlete,scope);
+ }catch(e){showToast(e.message||'No se pudo guardar',true)}finally{z50OvBusy=false}
+}
+function z50IndividualCard(b,ov,scope){
+ const id=z50Id(b.id),hidden=!!ov?.hidden,display={...b,content:hidden?'Descanso individual · este bloque está oculto para el atleta':(ov?.content??b.content),meta:ov?.meta??b.meta,coach_note:ov?.coach_note??b.coach_note};
+ const action=scope==='desktop'?'openDsOverride':'openOverrideEditor';
+ return `<div>${z50BlockCard(display,false,scope)}<div class="z50-actions" style="margin:8px 0 14px">${ov?'<span class="z50-tag">'+(hidden?'Descanso individual':'Personalizado')+'</span>':''}${za46IsDirector()?`<button class="z50-action" onclick="${action}('${id}',event)">Personalizar</button>`:''}</div>${scope==='mobile'?'<div class="scores-list" id="athsclist-'+id+'" style="margin-bottom:12px"></div>':''}</div>`;
+}
 
 </script>
 </body>
